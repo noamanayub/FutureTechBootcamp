@@ -1,0 +1,29 @@
+Brand: Beauty & Personal Care
+Brand Name: GLOWRA
+Brand Personality: Modern Luxury
+Brand colors: 
+| Purpose                  | Color          | Hex         | RGB           |
+| ------------------------ | -------------- | ----------- | ------------- |
+| **Primary Accent**       | Champagne Gold | **#A48368** | 164, 131, 104 |
+| **Primary Background**   | Warm Ivory     | **#FFFFFF** | 255, 255, 255 |
+| **Secondary Background** | Soft Beige     | **#F5EDEA** | 245, 237, 234 |
+| **Section Background**   | Warm Sand      | **#E8DDD3** | 232, 221, 211 |
+| **Primary Text**         | Charcoal Black | **#222222** | 34, 34, 34    |
+| **Secondary Text**       | Warm Gray      | **#6E625A** | 110, 98, 90   |
+| **Border / Divider**     | Light Beige    | **#EADFD5** | 234, 223, 213 |
+
+
+Products
+
+• Fragrance
+  - Perfumes
+  - Body Sprays
+  - Fragrance Powders
+
+• Skincare
+  - Face Wash
+  - Moisturizer
+
+• Haircare
+  - Shampoo
+  - Conditioner

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLOWRA | Modern Luxury Beauty</title>
+  <meta name="description" content="Discover premium, thoughtfully designed beauty essentials that empower individuals to look, feel, and express their most refined selves.">
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" type="image/png" href="images/icon-only_LOGO.png">
+</head>
+<body>
+  
+  <div id="auth-container" class="auth-container">
+    <div class="auth-panel">
+      <div class="auth-logo">
+        <img src="images/db_LOGO.png" alt="GLOWRA Logo">
+      </div>
+      
+      <!-- Signup Form -->
+      <div id="signup-view" class="auth-view active">
+        <h2>Create an Account</h2>
+        <p>Join GLOWRA and begin your luxury ritual.</p>
+        <form id="signup-form" onsubmit="event.preventDefault(); handleAuthSubmit('signup');">
+          <div class="form-group">
+            <input type="text" placeholder="Full Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email Address" required>
+          </div>
+          <div class="form-group">
+            <input type="password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn btn-primary auth-btn">Sign Up</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="toggleAuthView('login'); return false;">Log In</a></p>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-view" class="auth-view" style="display: none;">
+        <h2>Welcome Back</h2>
+        <p>Log in to continue your ritual.</p>
+        <form id="login-form" onsubmit="event.preventDefault(); handleAuthSubmit('login');">
+          <div class="form-group">
+            <input type="email" placeholder="Email Address" required>
+          </div>
+          <div class="form-group">
+            <input type="password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn btn-primary auth-btn">Log In</button>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="toggleAuthView('signup'); return false;">Sign Up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-content" style="display: none;">
+  
+  <div id="intro-overlay" class="intro-overlay" style="display: none;">
+    <div class="intro-overlay-backdrop"></div>
+    <div class="intro-overlay-panel">
+      <video id="intro-video" class="intro-video" muted playsinline src="glowra_assets/brand_logoVideo.mp4"></video>
+      <div class="intro-overlay-copy">
+        <span>Welcome to GLOWRA</span>
+        <h2>Begin your ritual with a cinematic first impression.</h2>
+        <p>Enjoy the story behind our signature brand through this opening film. You can keep the sound on or skip the intro anytime.</p>
+        <div class="intro-buttons">
+          <button type="button" class="btn btn-outline" id="intro-mute-toggle">Unmute</button>
+          <button type="button" class="btn btn-primary" id="intro-skip-button">Skip Intro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">
+        <a href="index.html">
+          <!-- Transparent logo used as instructed -->
+          <img src="images/transparent_LOGO.png" alt="GLOWRA Logo">
+        </a>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5v9.5a1 1 0 0 1-1 1h-6V14H10v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          Home
+        </a>
+        <a href="shop.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12l3 7H3l3-7z"/><path d="M3 9h18l-2 10H5L3 9z"/><circle cx="8.5" cy="18.5" r="1.5"/><circle cx="15.5" cy="18.5" r="1.5"/></svg>
+          Shop
+        </a>
+        <a href="about.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          About
+        </a>
+      </nav>
+      <div class="nav-icons">
+
+        <a href="cart.html" class="cart-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-inner">
+        <div class="hero-copy animate-fade-in">
+          <span class="eyebrow">New Ritual, Refined</span>
+          <h1>Beauty That Blooms With You</h1>
+          <p>Elevate your everyday rituals with our minimal, premium collections of fragrance, skincare, and haircare.</p>
+          <div class="hero-actions">
+            <a href="shop.html" class="btn btn-primary btn-hero">Discover the Collection</a>
+          </div>
+        </div>
+        <div class="hero-media animate-fade-in">
+          <img src="images/hero_image.png" alt="GLOWRA Premium Products" class="hero-image-main">
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Proposition Bar -->
+    <section class="value-prop" style="background-color: var(--color-section-bg); padding: 3rem 0;">
+      <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
+        <div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-accent)" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <h3 style="margin-top: 1rem;">Premium Ingredients</h3>
+        </div>
+        <div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-accent)" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <h3 style="margin-top: 1rem;">Hydration & Care</h3>
+        </div>
+        <div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-accent)" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <h3 style="margin-top: 1rem;">Natural Glow</h3>
+        </div>
+        <div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-accent)" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+          <h3 style="margin-top: 1rem;">Luxury You Deserve</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bestsellers Section -->
+    <section class="section bestsellers" style="background-color: var(--color-secondary-bg);">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 4rem;">
+          <h2>Our Bestsellers</h2>
+          <p>Curated essentials for your daily ritual.</p>
+        </div>
+        
+        <div class="product-grid bestsellers-grid">
+          <!-- Item 1 -->
+          <div class="product-card" data-id="p1" data-category="fragrance">
+            <div class="product-img-wrapper">
+              <img src="images/fragrance_mockup.png" alt="Signature Perfume">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Fragrance</span>
+              <h3 class="product-title">Signature Essence</h3>
+              <p class="product-price">PKR 12,500</p>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+          
+          <!-- Item 2 -->
+          <div class="product-card" data-id="p2" data-category="skincare">
+            <div class="product-img-wrapper">
+              <img src="images/skincare_mockup.png" alt="Radiance Face Cream">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Skincare</span>
+              <h3 class="product-title">Radiance Night Cream</h3>
+              <p class="product-price">PKR 8,900</p>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="product-card" data-id="p3" data-category="haircare">
+            <div class="product-img-wrapper">
+              <img src="images/haircare_mockup.png" alt="Repair Shampoo">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Haircare</span>
+              <h3 class="product-title">Restore Shampoo</h3>
+              <p class="product-price">PKR 5,400</p>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="product-card" data-id="p4" data-category="fragrance">
+            <div class="product-img-wrapper">
+              <img src="images/fragrance_mockup.png" alt="Midnight Aura Perfume">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Fragrance</span>
+              <h3 class="product-title">Midnight Aura</h3>
+              <p class="product-price">PKR 14,000</p>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="product-card" data-id="p5" data-category="skincare">
+            <div class="product-img-wrapper">
+              <img src="images/skincare_mockup.png" alt="Purity Cleanser">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Skincare</span>
+              <h3 class="product-title">Purity Gel Cleanser</h3>
+              <p class="product-price">PKR 4,500</p>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="product-card" data-id="p6" data-category="haircare">
+            <div class="product-img-wrapper">
+              <img src="images/haircare_mockup.png" alt="Silk Conditioner">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Haircare</span>
+              <h3 class="product-title">Silk Conditioner</h3>
+              <p class="product-price">PKR 5,400</p>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="text-center" style="margin-top: 3rem;">
+          <a href="shop.html" class="btn btn-outline">View Full Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Story Teaser -->
+    <section class="section brand-story">
+      <div class="container brand-story-grid">
+        <div class="brand-story-content animate-fade-in">
+          <span class="section-label">Our Philosophy</span>
+          <h2>Self-Care as a Ritual</h2>
+          <p>GLOWRA was born from the elegance of natural floral forms and the purity of water. We believe everyday moments deserve the same intention you bring to life's finest occasions.</p>
+          <p>Every fragrance, serum, and formula is designed to nurture your senses — turning a simple routine into a quiet moment of confidence.</p>
+          <a href="about.html" class="btn btn-primary">Read Our Story</a>
+        </div>
+        <div class="brand-story-visual animate-fade-in">
+          <div class="brand-story-card">
+            <img src="images/icon-only_LOGO.png" alt="GLOWRA Lotus Mark">
+            <blockquote>"Beauty that blooms with you — refined, warm, and effortlessly yours."</blockquote>
+            <cite>— The GLOWRA Manifesto</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Collection -->
+    <section class="section collections" style="background-color: var(--color-section-bg);">
+      <div class="container">
+        <div class="text-center section-intro">
+          <span class="section-label">Curated For You</span>
+          <h2>Shop by Collection</h2>
+          <p>Three rituals. One philosophy of quiet luxury.</p>
+        </div>
+        <div class="collections-grid">
+          <a href="shop.html" class="collection-card animate-fade-in">
+            <div class="collection-img">
+              <img src="images/fragrance_mockup.png" alt="GLOWRA Fragrance Collection">
+            </div>
+            <div class="collection-info">
+              <h3>Fragrance</h3>
+              <p>Layered scents that linger with grace — from morning light to evening aura.</p>
+              <span class="collection-link">Explore Fragrance →</span>
+            </div>
+          </a>
+          <a href="shop.html" class="collection-card animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="collection-img">
+              <img src="images/skincare_mockup.png" alt="GLOWRA Skincare Collection">
+            </div>
+            <div class="collection-info">
+              <h3>Skincare</h3>
+              <p>Hydrating formulas that brighten, repair, and restore your natural glow.</p>
+              <span class="collection-link">Explore Skincare →</span>
+            </div>
+          </a>
+          <a href="shop.html" class="collection-card animate-fade-in" style="animation-delay: 0.2s;">
+            <div class="collection-img">
+              <img src="images/haircare_mockup.png" alt="GLOWRA Haircare Collection">
+            </div>
+            <div class="collection-info">
+              <h3>Haircare</h3>
+              <p>Silk-soft nourishment that revives strength, shine, and everyday confidence.</p>
+              <span class="collection-link">Explore Haircare →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ritual Steps -->
+    <section class="section ritual-steps">
+      <div class="container">
+        <div class="text-center section-intro">
+          <span class="section-label">The GLOWRA Way</span>
+          <h2>Your Three-Step Ritual</h2>
+          <p>Minimal steps. Maximum presence. A routine you'll actually look forward to.</p>
+        </div>
+        <div class="ritual-grid">
+          <div class="ritual-card animate-fade-in">
+            <span class="ritual-number">01</span>
+            <h3>Cleanse & Prepare</h3>
+            <p>Begin with Purity Gel Cleanser — gentle yet effective, leaving skin refreshed and balanced for what follows.</p>
+          </div>
+          <div class="ritual-card animate-fade-in" style="animation-delay: 0.1s;">
+            <span class="ritual-number">02</span>
+            <h3>Nourish & Restore</h3>
+            <p>Apply Radiance Night Cream or Restore Shampoo to repair, hydrate, and bring back your natural luminosity.</p>
+          </div>
+          <div class="ritual-card animate-fade-in" style="animation-delay: 0.2s;">
+            <span class="ritual-number">03</span>
+            <h3>Define & Elevate</h3>
+            <p>Finish with Signature Essence or Midnight Aura — a scent that stays close and speaks softly of who you are.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="section reviews" style="background-color: var(--color-secondary-bg);">
+      <div class="container">
+        <div class="text-center section-intro">
+          <span class="section-label">Kind Words</span>
+          <h2>Loved by Our Community</h2>
+          <p>Real rituals. Real results. Hear from those who made GLOWRA part of their everyday.</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card animate-fade-in">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">"Signature Essence is unlike anything I've worn before — warm, elegant, and it lasts all day without feeling heavy. The packaging alone feels like a gift to yourself."</p>
+            <div class="review-author">
+              <span class="review-name">Amara K.</span>
+              <span class="review-product">Signature Essence</span>
+            </div>
+          </article>
+          <article class="review-card animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">"My skin has never felt this hydrated. The Radiance Night Cream absorbs beautifully and I wake up with a glow I didn't think was possible from one product."</p>
+            <div class="review-author">
+              <span class="review-name">Sana M.</span>
+              <span class="review-product">Radiance Night Cream</span>
+            </div>
+          </article>
+          <article class="review-card animate-fade-in" style="animation-delay: 0.2s;">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">"Restore Shampoo and Silk Conditioner transformed my hair after years of damage. Soft, manageable, and the scent is so refined — my whole bathroom smells like a spa."</p>
+            <div class="review-author">
+              <span class="review-name">Leila R.</span>
+              <span class="review-product">Restore & Silk Duo</span>
+            </div>
+          </article>
+        </div>
+        <p class="reviews-note text-center">Average rating <strong>4.9 / 5</strong> across 1,200+ verified reviews</p>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-intro">
+            <span class="section-label">Client Care</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know before starting your ritual. Can't find your answer? We're always here to help.</p>
+            <a href="#" class="btn btn-outline">Contact Us</a>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Are GLOWRA products suitable for sensitive skin?</summary>
+              <p>Yes. Our skincare and haircare formulas are crafted with gentle, premium ingredients and are free from harsh sulfates and parabens. We always recommend a patch test before full use.</p>
+            </details>
+            <details class="faq-item" id="faq-shipping">
+              <summary>How long does shipping take within Pakistan?</summary>
+              <p>Orders are processed within 1–2 business days. Standard delivery across major cities takes 3–5 business days. You'll receive tracking details as soon as your ritual is on its way.</p>
+            </details>
+            <details class="faq-item" id="faq-returns">
+              <summary>What is your return policy?</summary>
+              <p>Unopened products may be returned within 14 days of delivery for a full refund. If something arrives damaged, contact us within 48 hours and we'll make it right.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are your fragrances long-lasting?</summary>
+              <p>Our Eau de Parfum and Extrait formulas are designed for all-day wear with refined sillage — present without overpowering. Signature Essence offers a warm floral trail; Midnight Aura is deeper and more evening-forward.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do you offer gift packaging?</summary>
+              <p>Every order arrives in our signature minimal packaging. Complimentary gift wrapping is available at checkout — perfect for birthdays, celebrations, or simply treating someone you love.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card text-center animate-fade-in">
+          <span class="section-label">Stay in the Glow</span>
+          <h2>Join the GLOWRA Circle</h2>
+          <p>Be the first to discover new collections, ritual tips, and exclusive offers — delivered with the same elegance we put into every bottle.</p>
+          <form class="newsletter-form" onsubmit="return false;">
+            <input type="email" placeholder="Your email address" aria-label="Email address" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="newsletter-disclaimer">No spam. Unsubscribe anytime. We respect your inbox as much as your skin.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand" style="max-width: 300px;">
+          <div class="logo">
+            <img src="images/db_LOGO.png" alt="GLOWRA Footer Logo">
+          </div>
+          <p style="color: #a09791; font-size: 0.9rem;">Modern luxury personal care that elevates everyday moments into experiences of quiet confidence.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37a4 4 0 1 1-7.93 1.87 4 4 0 0 1 7.93-1.87z"/><path d="M17.5 6.5h.01"/></svg></a>
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://pinterest.com" target="_blank" rel="noreferrer" aria-label="Pinterest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0-3 19.47c-.04-.42-.08-1.06 0-1.52.09-.65.6-4.14.6-4.14s-.15-.32-.15-.79c0-.74.43-1.29.96-1.29.45 0 .67.34.67.75 0 .46-.29 1.15-.44 1.79-.13.53.28.96.82.96 1 0 1.76-1.05 1.76-2.56 0-1.34-.96-2.28-2.33-2.28-1.58 0-2.5 1.19-2.5 2.42 0 .48.18 1 0 1.42-.05.15-.18.48-.2.55-.03.08-.1.11-.18.07-.66-.3-1.08-1.29-1.08-2.08 0-1.7 1.24-3.25 3.56-3.25 1.86 0 3.31 1.33 3.31 3.1 0 1.86-1.18 3.36-2.82 3.36-.55 0-1.08-.29-1.26-.63l-.34 1.3c-.12.45-.45 1.02-.67 1.37a10 10 0 1 0 6.12-15.03Z"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="shop.html?filter=fragrance">Fragrance</a></li>
+            <li><a href="shop.html?filter=skincare">Skincare</a></li>
+            <li><a href="shop.html?filter=haircare">Haircare</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h3>About</h3>
+          <ul>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="about.html#core-values">Core Values</a></li>
+            <li><a href="about.html#ingredients">Ingredients</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h3>Client Care</h3>
+          <ul>
+            <li><a href="mailto:hello@glowra.com">Contact Us</a></li>
+            <li><a href="#faq" data-open-faq="shipping-returns">Shipping & Returns</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 <strong>GLOWRA</strong>. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  </div>
+</body>
+</html>
