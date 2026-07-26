@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OriginSOLUTION — Build Smarter Digital Experience</title>
+  <meta name="description" content="OriginSOLUTION delivers high-performance enterprise web applications, WCAG 2.1 AAA high-contrast UI/UX design systems, and vector brand engines." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F17'/><text x='25' y='75' font-family='Montserrat, sans-serif' font-weight='900' font-size='65' fill='%23FFFFFF'>g</text><path d='M65 25 L85 25 L85 45 M85 25 L55 55' stroke='%2300C2FF' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            origin: {
+              black: '#000000',
+              dark: '#0B0F17',
+              card: '#121722',
+              border: '#232936',
+              gray: '#888888',
+              white: '#FFFFFF',
+              electric: '#2563EB',
+              cyan: '#00C2FF',
+              purple: '#8B5CF6'
+            }
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'Helvetica Neue', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 25px -5px rgba(0, 194, 255, 0.3)',
+            'glow-electric': '0 0 25px -5px rgba(37, 99, 235, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .safe-space-grid {
+      background-size: 24px 24px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 194, 255, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 194, 255, 0.15) 1px, transparent 1px);
+    }
+
+    .glass-panel {
+      background: rgba(18, 23, 34, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .glass-panel-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-panel-hover:hover {
+      border-color: rgba(0, 194, 255, 0.4);
+      box-shadow: 0 10px 30px -10px rgba(0, 194, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .text-gradient-full {
+      background: linear-gradient(90deg, #FFFFFF 0%, #00C2FF 50%, #2563EB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0F17; }
+    ::-webkit-scrollbar-thumb { background: #232936; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00C2FF; }
+  </style>
+</head>
+<body class="bg-origin-dark text-slate-100 font-sans antialiased selection:bg-origin-cyan selection:text-origin-black min-h-screen">
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      const [isGridActive, setIsGridActive] = useState(false);
+      const [isAuthOpen, setIsAuthOpen] = useState(false);
+
+      const scrollToSRS = () => {
+        const el = document.getElementById('srs-platform');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      return (
+        <div className={`min-h-screen bg-origin-dark text-slate-100 ${isGridActive ? 'safe-space-grid' : ''}`}>
+          
+          <header className="sticky top-0 z-50 bg-origin-dark/90 backdrop-blur-md border-b border-origin-border">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between h-20">
+                
+                <a href="#" className="flex items-center gap-3">
+                  <div className="relative flex items-center justify-center w-10 h-10 rounded-lg bg-origin-card border border-origin-cyan/40">
+                    <span className="font-extrabold text-2xl text-white tracking-tighter">g</span>
+                    <span className="text-origin-cyan font-bold text-sm absolute top-1 right-1">↗</span>
+                  </div>
+                  <div className="flex flex-col">
+                    <div className="flex items-center gap-1">
+                      <span className="font-extrabold text-xl tracking-tight text-white">origin</span>
+                      <span className="text-origin-cyan font-extrabold text-lg">↗</span>
+                    </div>
+                    <span className="text-[10px] tracking-[0.25em] font-semibold text-origin-gray uppercase -mt-1">
+                      SOLUTIONS
+                    </span>
+                  </div>
+                </a>
+
+                <nav className="hidden md:flex items-center space-x-8 text-sm font-medium">
+                  <a href="#services" className="text-slate-300 hover:text-origin-cyan transition-colors">Services</a>
+                  <a href="#brand" className="text-slate-300 hover:text-origin-cyan transition-colors">Brand System</a>
+                  <a href="#srs-platform" className="text-slate-300 hover:text-origin-cyan transition-colors flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-origin-cyan animate-ping"></span>
+                    SRS Platform
+                  </a>
+                  <a href="#portfolio" className="text-slate-300 hover:text-origin-cyan transition-colors">Portfolio</a>
+                  <a href="#contact" className="text-slate-300 hover:text-origin-cyan transition-colors">Contact</a>
+                </nav>
+
+                <div className="hidden lg:flex items-center gap-4">
+                  <button
+                    onClick={() => setIsGridActive(!isGridActive)}
+                    className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                      isGridActive
+                        ? 'bg-origin-cyan/20 border-origin-cyan text-origin-cyan shadow-glow-cyan'
+                        : 'bg-origin-card border-origin-border text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <span>{isGridActive ? 'Grid Overlay: ON' : 'Grid Overlay: OFF'}</span>
+                  </button>
+
+                  <button
+                    onClick={() => setIsAuthOpen(true)}
+                    className="px-4 py-2 rounded-lg bg-origin-electric hover:bg-blue-600 text-white font-bold text-xs tracking-wider uppercase shadow-glow-electric transition-all"
+                  >
+                    🔒 Client Portal
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </header>
+
+          <section className="relative overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-32 bg-radial from-origin-cyan/10 to-origin-dark">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-origin-card border border-origin-cyan/30 text-origin-cyan text-xs font-semibold uppercase tracking-widest mb-6">
+                <span className="w-2 h-2 rounded-full bg-origin-cyan animate-pulse"></span>
+                Software Requirements Specification Compliant (SRS-OS-2026-V1.0)
+              </div>
+
+              <div className="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div className="lg:col-span-7 space-y-8">
+                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
+                    Build smarter <br />
+                    <span className="text-gradient-full">digital experience.</span>
+                  </h1>
+
+                  <p className="text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
+                    OriginSOLUTION delivers high-availability enterprise web platforms, WCAG 2.1 AAA high-contrast UI/UX design systems, and real-time vector brand engines engineered for scale.
+                  </p>
+
+                  <div className="grid grid-cols-3 gap-4 pt-2 border-y border-origin-border py-4">
+                    <div>
+                      <div className="text-2xl lg:text-3xl font-extrabold text-white">&lt;800<span className="text-xs text-origin-cyan font-semibold">ms</span></div>
+                      <div className="text-xs text-slate-400 font-medium">Dashboard Latency</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl lg:text-3xl font-extrabold text-white">99.9<span className="text-xs text-origin-cyan font-semibold">%</span></div>
+                      <div className="text-xs text-slate-400 font-medium">Uptime SLA</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl lg:text-3xl font-extrabold text-white">500<span className="text-xs text-origin-cyan font-semibold">+</span></div>
+                      <div className="text-xs text-slate-400 font-medium">Active Sessions</div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-4 pt-2">
+                    <button
+                      onClick={scrollToSRS}
+                      className="px-6 py-3.5 rounded-xl bg-origin-cyan hover:bg-cyan-400 text-origin-black font-extrabold text-sm uppercase tracking-wider shadow-glow-cyan transition-all"
+                    >
+                      Explore SRS Platform &rarr;
+                    </button>
+                    <a
+                      href="#contact"
+                      className="px-6 py-3.5 rounded-xl bg-origin-card hover:bg-origin-border border border-origin-border text-white font-bold text-sm uppercase tracking-wider transition-all"
+                    >
+                      Schedule Discovery
+                    </a>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <div className="glass-panel rounded-2xl p-6 border border-origin-border shadow-2xl space-y-4">
+                    <div className="flex items-center justify-between pb-3 border-b border-origin-border text-xs font-mono">
+                      <div className="flex gap-2">
+                        <span className="w-3 h-3 rounded-full bg-red-500"></span>
+                        <span className="w-3 h-3 rounded-full bg-yellow-500"></span>
+                        <span className="w-3 h-3 rounded-full bg-green-500"></span>
+                      </div>
+                      <span className="text-origin-cyan">v1.0-SRS-BASELINE</span>
+                    </div>
+
+                    <div className="bg-origin-dark p-4 rounded-xl border border-origin-border flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-lg bg-origin-cyan/20 border border-origin-cyan flex items-center justify-center font-black text-origin-cyan text-xl">
+                          g↗
+                        </div>
+                        <div>
+                          <div className="text-white font-bold text-sm">origin-vector-engine</div>
+                          <div className="text-slate-400 text-[10px]">Grid Margins: Safe 'X' Grid (FR-1.2)</div>
+                        </div>
+                      </div>
+                      <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded text-[10px] font-mono border border-emerald-500/30">
+                        VALIDATED
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5 font-mono text-xs">
+                      <div className="flex justify-between text-slate-300">
+                        <span>Web Dev &amp; Design System</span>
+                        <span className="text-origin-cyan font-bold">92%</span>
+                      </div>
+                      <div className="w-full h-2 rounded-full bg-origin-dark overflow-hidden border border-origin-border">
+                        <div className="h-full bg-gradient-to-r from-origin-cyan to-origin-electric w-[92%]"></div>
+                      </div>
+                    </div>
+
+                    <div className="bg-black/90 p-3 rounded-lg border border-slate-800 text-[11px] font-mono text-slate-300 space-y-1">
+                      <div className="text-slate-500">&gt; EXECUTE ExportDocument(project_id: 884)</div>
+                      <div className="text-emerald-400">&gt; APPLY Monochrome_CSS_StyleSheet [WCAG AAA]</div>
+                      <div className="text-origin-cyan">&gt; COMPILE PDF_Stream (Response: 420ms)</div>
+                      <div className="text-white font-bold text-xs">&gt; STATUS: 200 OK — SLA Met</div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </section>
+
+          <section id="brand" className="py-20 bg-origin-dark border-t border-origin-border">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              
+              <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                  <div className="text-origin-cyan text-xs font-mono uppercase tracking-widest mb-2">01. VISUAL IDENTITY SYSTEM</div>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Brand Identity &amp; Logo Construction</h2>
+                  <p className="text-slate-400 mt-2 max-w-xl text-sm leading-relaxed">
+                    Adheres strictly to official OriginSOLUTION Brand Guidelines. Built on high-contrast monochrome foundations with upward-growth symbolism.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid lg:grid-cols-12 gap-8 items-stretch">
+                
+                <div className="lg:col-span-6 glass-panel rounded-2xl p-8 border border-origin-border flex flex-col justify-between">
+                  <div className="flex justify-between items-center mb-6">
+                    <span className="text-xs font-mono text-slate-400 uppercase">Logo Construction</span>
+                    <span className="text-xs font-mono text-origin-cyan">FR-1.2 Safe Spacing Grid</span>
+                  </div>
+
+                  <div className="py-12 px-8 rounded-xl bg-origin-black border border-origin-border flex items-center justify-center safe-space-grid">
+                    <div className="flex items-center gap-4">
+                      <div className="w-16 h-16 rounded-xl bg-origin-card border border-origin-cyan flex items-center justify-center relative shadow-glow-cyan">
+                        <span className="font-black text-4xl text-white">g</span>
+                        <span className="text-origin-cyan font-bold text-lg absolute top-2 right-2">↗</span>
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-1">
+                          <span className="font-extrabold text-3xl text-white tracking-tight">origin</span>
+                          <span className="text-origin-cyan text-3xl font-extrabold">↗</span>
+                        </div>
+                        <div className="text-xs font-bold tracking-[0.3em] text-origin-gray uppercase">
+                          SOLUTIONS
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-300 mt-6 leading-relaxed">
+                    The letter <span className="text-origin-cyan font-bold">"g"</span> integrates a 45-degree upward growth arrow, symbolizing continuous innovation and scalable software architecture.
+                  </p>
+                </div>
+
+                <div className="lg:col-span-6 space-y-6 flex flex-col justify-between">
+                  
+                  <div className="glass-panel rounded-2xl p-6 border border-origin-border">
+                    <h3 className="text-xs font-mono text-slate-400 uppercase mb-4">Approved Color Palette</h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                      <div className="space-y-1">
+                        <div className="h-14 rounded-lg bg-[#000000] border border-slate-700 p-2 text-[10px] font-mono text-white flex items-end">#000000</div>
+                        <div className="text-xs font-bold text-white">Pure Black</div>
+                      </div>
+                      <div className="space-y-1">
+                        <div className="h-14 rounded-lg bg-[#FFFFFF] p-2 text-[10px] font-mono text-black font-bold flex items-end">#FFFFFF</div>
+                        <div className="text-xs font-bold text-white">Pure White</div>
+                      </div>
+                      <div className="space-y-1">
+                        <div className="h-14 rounded-lg bg-[#888888] p-2 text-[10px] font-mono text-white flex items-end">#888888</div>
+                        <div className="text-xs font-bold text-white">Steel Gray</div>
+                      </div>
+                      <div className="space-y-1">
+                        <div className="h-14 rounded-lg bg-[#2563EB] p-2 text-[10px] font-mono text-white flex items-end">#2563EB</div>
+                        <div className="text-xs font-bold text-white">Electric Blue</div>
+                      </div>
+                      <div className="space-y-1">
+                        <div className="h-14 rounded-lg bg-[#00C2FF] p-2 text-[10px] font-mono text-black font-bold flex items-end">#00C2FF</div>
+                        <div className="text-xs font-bold text-white">Cyan Glow</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="glass-panel rounded-2xl p-6 border border-origin-border space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-mono text-slate-400 uppercase">Primary Typeface</span>
+                      <span className="text-xs font-semibold text-white bg-origin-border px-2.5 py-1 rounded">Montserrat / Helvetica Neue</span>
+                    </div>
+                    <div className="text-2xl font-black text-white">Aa Bb Cc 0123456789</div>
+                    <p className="text-xs text-slate-400 leading-relaxed">
+                      Ensures maximum legibility across digital viewports with strict WCAG 2.1 AAA contrast compliance.
+                    </p>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <section id="services" className="py-24 bg-origin-dark border-t border-origin-border">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              
+              <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <div className="inline-block px-3 py-1 rounded-full bg-origin-card border border-origin-border text-origin-cyan text-xs font-mono uppercase">
+                  02. CORE CAPABILITIES
+                </div>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">Engineered for Enterprise Growth</h2>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8">
+                
+                <div className="glass-panel glass-panel-hover rounded-2xl p-8 border border-origin-border space-y-4">
+                  <div className="text-origin-cyan font-bold text-xl">💻 Enterprise Web Development</div>
+                  <div className="text-xs font-mono text-slate-400">High-Performance Microservices Architecture</div>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Custom web application engineering with Next.js, React, and Node.js microservices. Sub-800ms query response times and 99.9% uptime SLA.
+                  </p>
+                </div>
+
+                <div className="glass-panel glass-panel-hover rounded-2xl p-8 border border-origin-border space-y-4">
+                  <div className="text-origin-cyan font-bold text-xl">🎨 UI/UX High-Contrast Systems</div>
+                  <div className="text-xs font-mono text-slate-400">WCAG 2.1 AAA Accessible Interfaces</div>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Precision design systems utilizing high-contrast monochrome tokens, ergonomic navigation, and smooth component micro-interactions.
+                  </p>
+                </div>
+
+                <div className="glass-panel glass-panel-hover rounded-2xl p-8 border border-origin-border space-y-4">
+                  <div className="text-origin-cyan font-bold text-xl">⚙️ Brand Asset &amp; Vector Engine</div>
+                  <div className="text-xs font-mono text-slate-400">Automated Vector Rendering &amp; Grid Validation</div>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Proprietary brand engine enabling live SVG validation, automated grid spacing margin indicators (FR-1.2), and real-time light/dark theme toggles (FR-1.3).
+                  </p>
+                </div>
+
+                <div className="glass-panel glass-panel-hover rounded-2xl p-8 border border-origin-border space-y-4">
+                  <div className="text-origin-cyan font-bold text-xl">📈 Digital Strategy &amp; Growth</div>
+                  <div className="text-xs font-mono text-slate-400">End-to-End Cloud Scale &amp; PDF Generators</div>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Strategic technology advisory, cloud infrastructure scaling on Kubernetes, automated PDF specification reports (FR-4.3), and ISO 27001 readiness.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <footer className="bg-origin-black text-slate-400 border-t border-origin-border pt-16 pb-12 font-sans">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <div>&copy; 2026 OriginSOLUTION. All rights reserved. Build smarter digital experience.</div>
+                <div className="flex items-center gap-6">
+                  <span className="text-origin-cyan">IEEE 830-1998 &bull; ISO/IEC 27001 &bull; WCAG AAA</span>
+                </div>
+              </div>
+            </div>
+          </footer>
+
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

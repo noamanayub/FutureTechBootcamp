@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraScents | Wear Your Mood - Luxury Perfume Brand</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --secondary-black: #0A0A0A;
+            --accent-cream: #F5F1EB;
+            --card-bg: #141414;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--secondary-black); color: var(--accent-cream); line-height: 1.6; }
+        
+        /* Sticky Navigation */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(10,10,10,0.95); border-bottom: 1px solid rgba(212,175,55,0.2); display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; z-index: 1000; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary-gold); letter-spacing: 2px; text-decoration: none; cursor: pointer; }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: var(--accent-cream); text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; transition: color 0.3s; cursor: pointer; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-gold); }
+
+        /* Page Management (SPA Views) */
+        .page-view { display: none; padding-top: 100px; min-height: calc(100vh - 120px); }
+        .page-view.active-page { display: block; }
+
+        /* Hero Section */
+        .hero { height: calc(100vh - 80px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(10,10,10,0.6), rgba(10,10,10,0.8)), url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; padding: 0 20px; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--primary-gold); margin-bottom: 10px; letter-spacing: 3px; }
+        .hero p { font-size: 1.2rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 30px; color: var(--accent-cream); }
+        .btn { display: inline-block; padding: 12px 35px; background: transparent; border: 1px solid var(--primary-gold); color: var(--primary-gold); text-decoration: none; letter-spacing: 2px; transition: all 0.3s ease; cursor: pointer; }
+        .btn:hover { background: var(--primary-gold); color: var(--secondary-black); }
+
+        /* Sections General */
+        section { padding: 80px 10%; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; text-align: center; color: var(--primary-gold); margin-bottom: 50px; letter-spacing: 2px; }
+
+        /* Philosophy Cards */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { background: var(--card-bg); border: 1px solid rgba(212,175,55,0.1); padding: 40px 30px; text-align: center; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary-gold); }
+        .card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--primary-gold); margin-bottom: 15px; }
+
+        /* Why AuraScents Features */
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center; }
+        .feature-box { padding: 20px; }
+        .feature-box h4 { font-family: 'Playfair Display', serif; color: var(--primary-gold); margin-bottom: 10px; font-size: 1.1rem; }
+
+        /* Testimonials */
+        .testimonial-slider { max-width: 700px; margin: 0 auto; text-align: center; position: relative; min-height: 150px; }
+        .testimonial-item { display: none; font-style: italic; font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+        .testimonial-item.active { display: block; animation: fadeIn 0.8s; }
+        .testimonial-author { margin-top: 15px; font-style: normal; font-size: 0.9rem; letter-spacing: 2px; color: var(--primary-gold); }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Product Grid */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .product-card { background: var(--card-bg); border: 1px solid rgba(212,175,55,0.15); display: flex; flex-direction: column; transition: transform 0.3s, border-color 0.3s; }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--primary-gold); }
+        .product-image { height: 350px; width: 100%; object-fit: cover; filter: brightness(0.9); }
+        .product-info { padding: 30px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+        .product-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary-gold); margin-bottom: 10px; }
+        .product-desc { font-size: 0.9rem; color: #bbb; margin-bottom: 20px; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { font-size: 1.1rem; font-family: 'Playfair Display', serif; color: var(--accent-cream); }
+        .btn-cart { padding: 10px 20px; background: transparent; border: 1px solid var(--primary-gold); color: var(--primary-gold); text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; cursor: pointer; transition: all 0.3s; }
+        .btn-cart:hover { background: var(--primary-gold); color: var(--secondary-black); }
+
+        /* About Us Styles */
+        .story-container { display: flex; flex-direction: column; gap: 20px; font-size: 1.05rem; color: #ccc; margin-bottom: 60px; max-width: 900px; margin-left: auto; margin-right: auto; }
+        .story-container p { text-align: justify; }
+        .about-image { width: 100%; height: 400px; object-fit: cover; border: 1px solid rgba(212,175,55,0.2); margin: 40px 0; filter: brightness(0.85); }
+        .mission-vision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 40px; max-width: 900px; margin-left: auto; margin-right: auto; }
+        .mv-card { background: var(--card-bg); border: 1px solid rgba(212,175,55,0.15); padding: 40px; text-align: center; }
+        .mv-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary-gold); margin-bottom: 15px; }
+        .mv-card p { font-size: 0.95rem; color: #bbb; }
+
+        /* Contact Styles */
+        .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-bottom: 60px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+        @media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; } }
+        .contact-info h3 { font-family: 'Playfair Display', serif; color: var(--primary-gold); font-size: 1.4rem; margin-bottom: 20px; }
+        .contact-info p { margin-bottom: 15px; font-size: 0.95rem; color: #ccc; }
+        .contact-info a { color: var(--primary-gold); text-decoration: none; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 8px; color: var(--primary-gold); }
+        .form-control { width: 100%; padding: 12px 15px; background: var(--card-bg); border: 1px solid rgba(212,175,55,0.2); color: var(--accent-cream); font-family: 'Montserrat', sans-serif; font-size: 0.95rem; }
+        .form-control:focus { outline: none; border-color: var(--primary-gold); }
+        textarea.form-control { resize: vertical; height: 130px; }
+        .btn-submit { padding: 12px 35px; background: transparent; border: 1px solid var(--primary-gold); color: var(--primary-gold); font-family: 'Montserrat', sans-serif; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; width: 100%; }
+        .btn-submit:hover { background: var(--primary-gold); color: var(--secondary-black); }
+        .faq-container { max-width: 1000px; margin: 0 auto; }
+        .faq-item { background: var(--card-bg); border: 1px solid rgba(212,175,55,0.15); margin-bottom: 15px; padding: 20px 25px; }
+        .faq-question { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--primary-gold); margin-bottom: 8px; }
+        .faq-answer { font-size: 0.9rem; color: #bbb; }
+        #success-msg { display: none; color: var(--primary-gold); margin-top: 15px; text-align: center; font-size: 0.9rem; letter-spacing: 1px; }
+
+        /* Toast notification */
+        #toast { position: fixed; bottom: 30px; right: 30px; background: var(--primary-gold); color: var(--secondary-black); padding: 12px 25px; font-size: 0.9rem; letter-spacing: 1px; opacity: 0; transition: opacity 0.4s; pointer-events: none; z-index: 2000; font-weight: 500; }
+        #toast.show { opacity: 1; }
+
+        /* Footer */
+        footer { background: #050505; border-top: 1px solid rgba(212,175,55,0.2); padding: 40px 10px; text-align: center; font-size: 0.85rem; letter-spacing: 1px; color: #888; }
+        footer a { color: var(--primary-gold); text-decoration: none; margin: 0 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav>
+        <a onclick="switchPage('home')" class="logo">AuraScents</a>
+        <ul class="nav-links">
+            <li><a id="nav-home" class="active" onclick="switchPage('home')">Home</a></li>
+            <li><a id="nav-collection" onclick="switchPage('collection')">Collection</a></li>
+            <li><a id="nav-about" onclick="switchPage('about')">About</a></li>
+            <li><a id="nav-contact" onclick="switchPage('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- 1. HOME PAGE VIEW -->
+    <div id="page-home" class="page-view active-page">
+        <header class="hero">
+            <h1>AuraScents</h1>
+            <p>Wear Your Mood</p>
+            <a onclick="switchPage('collection')" class="btn">Shop Now</a>
+        </header>
+
+        <section>
+            <h2 class="section-title">Our Philosophy</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Confidence</h3>
+                    <p>Bold notes crafted to command presence, radiate inner strength, and empower your every decisive stride.</p>
+                </div>
+                <div class="card">
+                    <h3>Calm</h3>
+                    <p>Serene botanical infusions designed to quiet the noise, center your spirit, and restore absolute inner peace.</p>
+                </div>
+                <div class="card">
+                    <h3>Romance</h3>
+                    <p>Intimate, evocative layers built to stir deep emotion, spark connection, and linger unforgettable in memory.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: #0d0d0d;">
+            <h2 class="section-title">Why AuraScents</h2>
+            <div class="grid-4">
+                <div class="feature-box">
+                    <h4>Emotion-Driven</h4>
+                    <p>Formulated precisely around core human emotional states.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Pure Ingredients</h4>
+                    <p>Sustainably sourced rare botanicals and exquisite oils.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Long-Lasting</h4>
+                    <p>Extracted safely to endure seamlessly across your day.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Luxury Craft</h4>
+                    <p>Hand-poured minimalist bottles designed for elegance.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Client Reflections</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-item active">
+                    "The scent profile shifts effortlessly through the day. It has completely transformed my daily confidence."
+                    <div class="testimonial-author">— Elena R.</div>
+                </div>
+                <div class="testimonial-item">
+                    "An absolute masterclass in luxury perfumery. Calm has become my daily sanctuary."
+                    <div class="testimonial-author">— Marcus V.</div>
+                </div>
+                <div class="testimonial-item">
+                    "Intimate, deep, and beautifully packaged. Romance leaves a subtle trace that never goes unnoticed."
+                    <div class="testimonial-author">— Sofia L.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 2. COLLECTION PAGE VIEW -->
+    <div id="page-collection" class="page-view">
+        <section>
+            <h2 class="section-title">The Signature Collection</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80" alt="Midnight Muse" class="product-image">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Midnight Muse</h3>
+                            <p class="product-desc">A deep, captivating blend curated for intense mystery, nocturnal confidence, and undeniable executive presence.</p>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$89</span>
+                            <button class="btn-cart" onclick="addToCart('Midnight Muse')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80" alt="Golden Bloom" class="product-image">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Golden Bloom</h3>
+                            <p class="product-desc">An uplifting, bright floral harmony designed to foster mental clarity, inner peace, and luminous day-long calm.</p>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$79</span>
+                            <button class="btn-cart" onclick="addToCart('Golden Bloom')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80" alt="Velvet Oud" class="product-image">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Velvet Oud</h3>
+                            <p class="product-desc">Rich, warm, and intensely sensual wood layers engineered to evoke profound romantic connection and warm intimacy.</p>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$99</span>
+                            <button class="btn-cart" onclick="addToCart('Velvet Oud')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 3. ABOUT PAGE VIEW -->
+    <div id="page-about" class="page-view">
+        <section>
+            <h2 class="section-title">The Art of Emotion</h2>
+            <div class="story-container">
+                <p>AuraScents was founded on a singular, profound realization: fragrance is the ultimate gateway to human memory and emotion. While conventional perfumery focuses strictly on external appeal, our house looks inward, exploring how scent interacts intimately with your psychological landscape and emotional state.</p>
+                <p>Every single bottle we produce is conceptualized not just as a pleasant aroma, but as an active emotional anchor. Whether you are stepping into a high-stakes board room demanding absolute assurance, seeking a quiet sanctuary of mental equilibrium amidst urban chaos, or desiring deep, magnetic romantic connection, our formulas are precisely attuned to your mood.</p>
+                <p>We work alongside master artisans to isolate rare botanical notes, combining sustainable sourcing practices with uncompromising modern luxury design. The result is an understated, minimalist aesthetic that speaks with quiet confidence and leaves an unforgettable, elegant trace wherever your day takes you.</p>
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=1600&q=80" alt="AuraScents Atelier" class="about-image" style="display:block; margin: 40px auto; max-width: 900px;">
+
+            <div class="mission-vision-grid">
+                <div class="mv-card">
+                    <h3>Our Mission</h3>
+                    <p>To engineer luxury emotion-driven fragrances of supreme quality that seamlessly transform fleeting feelings into permanent, unforgettable personal moments.</p>
+                </div>
+                <div class="mv-card">
+                    <h3>Our Vision</h3>
+                    <p>To remain globally recognized as the definitive luxury perfume house pioneering the intersection of emotional psychology and fine artisanal perfumery.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 4. CONTACT PAGE VIEW -->
+    <div id="page-contact" class="page-view">
+        <section>
+            <h2 class="section-title">Get in Touch</h2>
+            
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <h3>Concierge Inquiries</h3>
+                    <p>We invite inquiries regarding our private signature collections, shipping updates, or bespoke consultations.</p>
+                    <p><strong>Brand Email:</strong> <a href="mailto:support@aurascents.com">support@aurascents.com</a></p>
+                    <p><strong>Instagram:</strong> <a href="https://instagram.com/aurascents" target="_blank">@aurascents</a></p>
+                    <p style="margin-top: 30px; font-size: 0.85rem; color: #888;">Our client care team operates Monday through Friday, responding within 24 standard business hours.</p>
+                </div>
+
+                <div>
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">YOUR NAME</label>
+                            <input type="text" id="name" class="form-control" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">EMAIL ADDRESS</label>
+                            <input type="email" id="email" class="form-control" required placeholder="Enter your email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">MESSAGE</label>
+                            <textarea id="message" class="form-control" required placeholder="How may we assist your experience?"></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Send Message</button>
+                        <div id="success-msg">Thank you. Your message has been successfully delivered.</div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="faq-container">
+                <h3 style="font-family: 'Playfair Display', serif; color: var(--primary-gold); font-size: 1.5rem; margin-bottom: 25px; text-align: center;">Frequently Asked Questions</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">What are your shipping policies and timeframes?</div>
+                    <div class="faq-answer">We offer secure, expedited global shipping. Standard delivery typically requires 3-5 business days, while premium orders are carefully packed in our signature temperature-controlled boxes.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What is your return and exchange protocol?</div>
+                    <div class="faq-answer">Due to the artisanal and personal nature of fine fragrances, we accept unopened products in their original luxury packaging within 14 days of delivery for full exchange or store credit.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Element -->
+    <div id="toast">Added to your shopping bag</div>
+
+    <!-- Global Footer -->
+    <footer>
+        <p>&copy; 2026 AuraScents. All rights reserved. | 
+            <a onclick="switchPage('home')">Home</a>
+            <a onclick="switchPage('collection')">Collection</a>
+            <a onclick="switchPage('about')">About</a>
+            <a onclick="switchPage('contact')">Contact</a>
+        </p>
+    </footer>
+
+    <!-- JavaScript for Single File View Switching & Interactivity -->
+    <script>
+        function switchPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-view');
+            pages.forEach(p => p.classList.remove('active-page'));
+
+            // Show selected page
+            document.getElementById('page-' + pageId).classList.add('active-page');
+
+            // Update nav active states
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(n => n.classList.remove('active'));
+            
+            const activeNav = document.getElementById('nav-' + pageId);
+            if(activeNav) activeNav.classList.add('active');
+
+            window.scrollTo(0, 0);
+        }
+
+        // Testimonial Slider Rotation
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-item');
+        if(testimonials.length > 0) {
+            setInterval(() => {
+                testimonials[currentTestimonial].classList.remove('active');
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                testimonials[currentTestimonial].classList.add('active');
+            }, 4000);
+        }
+
+        // Add to cart toast
+        function addToCart(productName) {
+            const toast = document.getElementById('toast');
+            toast.innerText = `${productName} added to your shopping bag`;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Contact Form Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            document.getElementById('success-msg').style.display = 'block';
+            document.getElementById('contactForm').reset();
+            setTimeout(() => {
+                document.getElementById('success-msg').style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCore: Interactive Coding Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background decorative elements -->
+    <div class="floating-orb orb-one"></div>
+    <div class="floating-orb orb-two"></div>
+
+    <div class="app-wrapper">
+        <!-- Left Side: Visual HTML/CSS code syntax snippet -->
+        <aside class="code-aside">
+            <div class="window-buttons">
+                <span></span><span></span><span></span>
+            </div>
+            <pre><code>
+<span class="keyword">&lt;div</span> <span class="variable">class</span>=<span class="string">"cyber-box"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;h1&gt;</span>DECODE_LABS<span class="keyword">&lt;/h1&gt;</span>
+<span class="keyword">&lt;/div&gt;</span>
+
+<span class="function">.cyber-box</span> {
+  <span class="property">display</span>: flex;
+  <span class="property">border</span>: 1px solid <span class="string">#00f0ff</span>;
+  <span class="property">box-shadow</span>: 0 0 10px <span class="variable">rgba(0,240,255,0.5)</span>;
+}
+            </code></pre>
+        </aside>
+
+        <!-- Right Side: Quiz application interface -->
+        <main class="quiz-container">
+            <header class="quiz-header">
+                <div class="logo">DECODE_LABS // AI_QUIZ</div>
+                <div class="score-box">
+                    SCORE: <span class="js-score-display">0</span>
+                </div>
+            </header>
+
+            <section class="quiz-body">
+                <div class="progress-bar">
+                    <div class="progress-fill js-progress-fill"></div>
+                </div>
+                <!-- First question renders here initially -->
+                <h2 class="quiz-question js-question-text">1. What does HTML stand for?</h2>
+                
+                <!-- Initial options listed directly -->
+                <div class="options-grid">
+                    <button class="option-btn js-option-btn" data-index="0">Hyper Text Multiple Language</button>
+                    <button class="option-btn js-option-btn" data-index="1">Hyper Text Multi Language</button>
+                    <button class="option-btn js-option-btn" data-index="2">Hyper Text Markup Language</button>
+                    <button class="option-btn js-option-btn" data-index="3">Home Tool Markup Language</button>
+                </div>
+            </section>
+
+            <footer class="quiz-footer">
+                <div class="feedback-msg js-feedback-msg"></div>
+                <div class="btn-group">
+                    <button class="try-btn js-try-btn is-hidden">🔄 TRY AGAIN</button>
+                    <button class="next-btn js-next-btn" disabled>NEXT_SEQUENCE ➡️</button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Correct script tag using src attribute -->
+    <script src="app.js"></script>
+</body>
+</html>

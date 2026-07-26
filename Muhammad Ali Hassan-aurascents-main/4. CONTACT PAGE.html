@@ -1,0 +1,137 @@
+<!-- ========================================== -->
+<!-- 4. contact.html - CONTACT PAGE             -->
+<!-- ========================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraScents | Contact & Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --secondary-black: #0A0A0A;
+            --accent-cream: #F5F1EB;
+            --card-bg: #141414;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--secondary-black); color: var(--accent-cream); line-height: 1.6; }
+        
+        nav { position: fixed; top: 0; width: 100%; background: rgba(10,10,10,0.95); border-bottom: 1px solid rgba(212,175,55,0.2); display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; z-index: 1000; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary-gold); letter-spacing: 2px; text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: var(--accent-cream); text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-gold); }
+
+        .header-space { height: 140px; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; text-align: center; color: var(--primary-gold); margin-bottom: 40px; letter-spacing: 2px; }
+
+        section { padding: 40px 15% 80px 15%; }
+
+        .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-bottom: 80px; }
+        @media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; } }
+
+        .contact-info h3 { font-family: 'Playfair Display', serif; color: var(--primary-gold); font-size: 1.4rem; margin-bottom: 20px; }
+        .contact-info p { margin-bottom: 15px; font-size: 0.95rem; color: #ccc; }
+        .contact-info a { color: var(--primary-gold); text-decoration: none; }
+
+        /* Form elements */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 8px; color: var(--primary-gold); }
+        .form-control { width: 100%; padding: 12px 15px; background: var(--card-bg); border: 1px solid rgba(212,175,55,0.2); color: var(--accent-cream); font-family: 'Montserrat', sans-serif; font-size: 0.95rem; }
+        .form-control:focus { outline: none; border-color: var(--primary-gold); }
+        textarea.form-control { resize: vertical; height: 130px; }
+        
+        .btn-submit { padding: 12px 35px; background: transparent; border: 1px solid var(--primary-gold); color: var(--primary-gold); font-family: 'Montserrat', sans-serif; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; width: 100%; }
+        .btn-submit:hover { background: var(--primary-gold); color: var(--secondary-black); }
+
+        /* FAQ Section */
+        .faq-container { margin-top: 40px; }
+        .faq-item { background: var(--card-bg); border: 1px solid rgba(212,175,55,0.15); margin-bottom: 15px; padding: 20px 25px; }
+        .faq-question { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--primary-gold); margin-bottom: 8px; }
+        .faq-answer { font-size: 0.9rem; color: #bbb; }
+
+        footer { background: #050505; border-top: 1px solid rgba(212,175,55,0.2); padding: 40px 10px; text-align: center; font-size: 0.85rem; letter-spacing: 1px; color: #888; }
+        footer a { color: var(--primary-gold); text-decoration: none; margin: 0 15px; }
+
+        #success-msg { display: none; color: var(--primary-gold); margin-top: 15px; text-align: center; font-size: 0.9rem; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">AuraScents</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collection.html">Collection</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="header-space"></div>
+
+    <section>
+        <h2 class="section-title">Get in Touch</h2>
+        
+        <div class="contact-layout">
+            <div class="contact-info">
+                <h3>Concierge Inquiries</h3>
+                <p>We invite inquiries regarding our private signature collections, shipping updates, or bespoke consultations.</p>
+                <p><strong>Brand Email:</strong> <a href="mailto:support@aurascents.com">support@aurascents.com</a></p>
+                <p><strong>Instagram:</strong> <a href="https://instagram.com/aurascents" target="_blank">@aurascents</a></p>
+                <p style="margin-top: 30px; font-size: 0.85rem; color: #888;">Our client care team operates Monday through Friday, responding within 24 standard business hours.</p>
+            </div>
+
+            <div>
+                <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">YOUR NAME</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">EMAIL ADDRESS</label>
+                        <input type="email5" id="email" class="form-control" required placeholder="Enter your email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">MESSAGE</label>
+                        <textarea id="message" class="form-control" required placeholder="How may we assist your experience?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                    <div id="success-msg">Thank you. Your message has been successfully delivered.</div>
+                </form>
+            </div>
+        </div>
+
+        <div class="faq-container">
+            <h3 style="font-family: 'Playfair Display', serif; color: var(--primary-gold); font-size: 1.5rem; margin-bottom: 25px; text-align: center;">Frequently Asked Questions</h3>
+            
+            <div class="faq-item">
+                <div class="faq-question">What are your shipping policies and timeframes?</div>
+                <div class="faq-answer">We offer secure, expedited global shipping. Standard delivery typically requires 3-5 business days, while premium orders are carefully packed in our signature temperature-controlled boxes.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What is your return and exchange protocol?</div>
+                <div class="faq-answer">Due to the artisanal and personal nature of fine fragrances, we accept unopened products in their original luxury packaging within 14 days of delivery for full exchange or store credit.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AuraScents. All rights reserved. | <a href="index.html">Home</a><a href="collection.html">Collection</a><a href="about.html">About</a><a href="contact.html">Contact</a></p>
+    </footer>
+
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            document.getElementById('success-msg').style.display = 'block';
+            document.getElementById('contactForm').reset();
+            setTimeout(() => {
+                document.getElementById('success-msg').style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

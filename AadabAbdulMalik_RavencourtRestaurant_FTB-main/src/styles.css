@@ -1,0 +1,173 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Ravencourt brand */
+  --color-chocolate: var(--chocolate);
+  --color-espresso: var(--espresso);
+  --color-cream: var(--cream);
+  --color-ivory: var(--ivory);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-serif: "EB Garamond", ui-serif, Georgia, serif;
+  --font-caps: "Cormorant SC", "EB Garamond", ui-serif, Georgia, serif;
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Brand tokens (oklch equivalents) */
+  --chocolate: oklch(0.31 0.045 45);   /* #4B2E24 */
+  --espresso:  oklch(0.22 0.035 40);   /* #2B1B17 */
+  --cream:     oklch(0.93 0.035 82);   /* #F3E7D3 */
+  --ivory:     oklch(0.905 0.035 82);  /* #EFE2C8 */
+  --gold:      oklch(0.66 0.09 70);    /* #B08D57 */
+  --gold-soft: oklch(0.75 0.07 75);
+
+  /* Semantic mappings */
+  --background: var(--cream);
+  --foreground: var(--espresso);
+  --card: var(--ivory);
+  --card-foreground: var(--espresso);
+  --popover: var(--ivory);
+  --popover-foreground: var(--espresso);
+  --primary: var(--chocolate);
+  --primary-foreground: var(--cream);
+  --secondary: var(--ivory);
+  --secondary-foreground: var(--espresso);
+  --muted: oklch(0.88 0.03 82);
+  --muted-foreground: oklch(0.4 0.03 45);
+  --accent: var(--gold);
+  --accent-foreground: var(--espresso);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: var(--cream);
+  --border: oklch(0.8 0.04 70 / 40%);
+  --input: oklch(0.85 0.03 75);
+  --ring: var(--gold);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-serif);
+    font-feature-settings: "liga", "kern";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-primary);
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-espresso);
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-caps);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--color-gold);
+}
+
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold) 30%, var(--color-gold) 70%, transparent);
+}
+
+@utility fleuron {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-gold);
+  font-size: 1rem;
+  &::before, &::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--color-gold);
+    opacity: 0.6;
+  }
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  background: var(--color-gold);
+  color: var(--color-espresso);
+  font-family: var(--font-caps);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  border: 1px solid var(--color-gold);
+  transition: all 0.3s ease;
+  &:hover {
+    background: transparent;
+    color: var(--color-gold);
+  }
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  background: transparent;
+  color: var(--color-gold);
+  font-family: var(--font-caps);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  border: 1px solid var(--color-gold);
+  transition: all 0.3s ease;
+  &:hover {
+    background: var(--color-gold);
+    color: var(--color-espresso);
+  }
+}

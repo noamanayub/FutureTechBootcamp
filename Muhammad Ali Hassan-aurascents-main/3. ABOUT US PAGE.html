@@ -1,0 +1,91 @@
+<!-- ========================================== -->
+<!-- 3. about.html - ABOUT US PAGE              -->
+<!-- ========================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraScents | About Our House</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --secondary-black: #0A0A0A;
+            --accent-cream: #F5F1EB;
+            --card-bg: #141414;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--secondary-black); color: var(--accent-cream); line-height: 1.8; }
+        
+        nav { position: fixed; top: 0; width: 100%; background: rgba(10,10,10,0.95); border-bottom: 1px solid rgba(212,175,55,0.2); display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; z-index: 1000; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary-gold); letter-spacing: 2px; text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: var(--accent-cream); text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-gold); }
+
+        .header-space { height: 140px; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; text-align: center; color: var(--primary-gold); margin-bottom: 40px; letter-spacing: 2px; }
+
+        section { padding: 40px 15% 80px 15%; }
+        
+        .story-container { display: flex; flex-direction: column; gap: 20px; font-size: 1.05rem; color: #ccc; margin-bottom: 60px; }
+        .story-container p { text-align: justify; }
+
+        .about-image { width: 100%; height: 400px; object-fit: cover; border: 1px solid rgba(212,175,55,0.2); margin: 40px 0; filter: brightness(0.85); }
+
+        .mission-vision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 40px; }
+        .mv-card { background: var(--card-bg); border: 1px solid rgba(212,175,55,0.15); padding: 40px; text-align: center; }
+        .mv-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary-gold); margin-bottom: 15px; }
+        .mv-card p { font-size: 0.95rem; color: #bbb; }
+
+        footer { background: #050505; border-top: 1px solid rgba(212,175,55,0.2); padding: 40px 10px; text-align: center; font-size: 0.85rem; letter-spacing: 1px; color: #888; }
+        footer a { color: var(--primary-gold); text-decoration: none; margin: 0 15px; }
+
+        @media (max-width: 768px) {
+            section { padding: 20px 5% 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">AuraScents</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collection.html">Collection</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="header-space"></div>
+
+    <section>
+        <h2 class="section-title">The Art of Emotion</h2>
+        <div class="story-container">
+            <p>AuraScents was founded on a singular, profound realization: fragrance is the ultimate gateway to human memory and emotion. While conventional perfumery focuses strictly on external appeal, our house looks inward, exploring how scent interacts intimately with your psychological landscape and emotional state.</p>
+            <p>Every single bottle we produce is conceptualized not just as a pleasant aroma, but as an active emotional anchor. Whether you are stepping into a high-stakes board room demanding absolute assurance, seeking a quiet sanctuary of mental equilibrium amidst urban chaos, or desiring deep, magnetic romantic connection, our formulas are precisely attuned to your mood.</p>
+            <p>We work alongside master artisans to isolate rare botanical notes, combining sustainable sourcing practices with uncompromising modern luxury design. The result is an understated, minimalist aesthetic that speaks with quiet confidence and leaves an unforgettable, elegant trace wherever your day takes you.</p>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=1600&q=80" alt="AuraScents Atelier" class="about-image">
+
+        <div class="mission-vision-grid">
+            <div class="mv-card">
+                <h3>Our Mission</h3>
+                <p>To engineer luxury emotion-driven fragrances of supreme quality that seamlessly transform fleeting feelings into permanent, unforgettable personal moments.</p>
+            </div>
+            <div class="mv-card">
+                <h3>Our Vision</h3>
+                <p>To remain globally recognized as the definitive luxury perfume house pioneering the intersection of emotional psychology and fine artisanal perfumery.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AuraScents. All rights reserved. | <a href="index.html">Home</a><a href="collection.html">Collection</a><a href="about.html">About</a><a href="contact.html">Contact</a></p>
+    </footer>
+
+</body>
+</html>

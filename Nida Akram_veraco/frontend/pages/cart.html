@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Bag — Vera & Co.</title>
+<link rel="icon" href="../images/logo.jpg">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="../css/design-system.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-vera sticky-top scrolled">
+  <div class="container">
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Collections</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+    <a class="navbar-brand navbar-brand-vera mx-auto" href="../index.html">VERA &amp; CO.</a>
+    <div class="d-flex align-items-center">
+      <a href="wishlist.html" class="icon-link" aria-label="Wishlist">&#9825;</a>
+      <a href="cart.html" class="icon-link" aria-label="Cart">Bag (<span data-cart-count>0</span>)</a>
+    </div>
+  </div>
+</nav>
+
+<section class="section">
+  <div class="container">
+    <h1 class="mb-5 text-center">Your Bag</h1>
+
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <div class="d-flex align-items-center gap-4 py-4" style="border-bottom:1px solid var(--border-hairline);">
+          <img src="https://images.unsplash.com/photo-1595425964272-3a6c0c516cf8?q=80&w=200" width="90" alt="Ambre & Cèdre">
+          <div class="flex-grow-1">
+            <h3 class="h6 mb-1">Ambre &amp; Cèdre</h3>
+            <p class="notes mb-1">50ml</p>
+            <button class="btn-text" style="font-size:0.75rem;">Remove</button>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-outline-dark rounded-0">–</button>
+            <span>1</span>
+            <button class="btn btn-sm btn-outline-dark rounded-0">+</button>
+          </div>
+          <p class="price mb-0" style="width:70px; text-align:right;">$185</p>
+        </div>
+
+        <div class="d-flex align-items-center gap-4 py-4" style="border-bottom:1px solid var(--border-hairline);">
+          <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?q=80&w=200" width="90" alt="Rose & Vétiver">
+          <div class="flex-grow-1">
+            <h3 class="h6 mb-1">Rose &amp; Vétiver</h3>
+            <p class="notes mb-1">100ml</p>
+            <button class="btn-text" style="font-size:0.75rem;">Remove</button>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-outline-dark rounded-0">–</button>
+            <span>1</span>
+            <button class="btn btn-sm btn-outline-dark rounded-0">+</button>
+          </div>
+          <p class="price mb-0" style="width:70px; text-align:right;">$195</p>
+        </div>
+
+        <a href="shop.html" class="btn-text d-inline-block mt-4">&larr; Continue Shopping</a>
+      </div>
+
+      <div class="col-lg-4">
+        <div style="background: var(--color-taupe); padding: var(--space-4);">
+          <h3 class="h6 tracked-caps mb-4">Order Summary</h3>
+          <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span>$380</span></div>
+          <div class="d-flex justify-content-between mb-2"><span>Shipping</span><span>Free</span></div>
+          <div class="d-flex justify-content-between mb-4" style="border-top:1px solid rgba(28,27,25,0.15); padding-top:12px;">
+            <strong>Total</strong><strong>$380</strong>
+          </div>
+          <div class="mb-4">
+            <input type="text" class="form-control form-vera" placeholder="Discount code" style="border-bottom:1px solid rgba(28,27,25,0.3);">
+          </div>
+          <a href="checkout.html" class="btn-secondary w-100 text-center d-block">Proceed to Checkout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-vera">
+  <div class="container">
+    <div class="footer-bottom d-flex flex-wrap justify-content-between">
+      <span>&copy; 2026 Vera &amp; Co. All rights reserved.</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

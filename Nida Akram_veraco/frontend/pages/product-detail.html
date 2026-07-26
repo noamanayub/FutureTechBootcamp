@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambre & Cèdre — Vera & Co.</title>
+<link rel="icon" href="../images/logo.jpg">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="../css/design-system.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-vera sticky-top scrolled">
+  <div class="container">
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Collections</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+    <a class="navbar-brand navbar-brand-vera mx-auto" href="../index.html">VERA &amp; CO.</a>
+    <div class="d-flex align-items-center">
+      <a href="wishlist.html" class="icon-link" aria-label="Wishlist">&#9825;</a>
+      <a href="cart.html" class="icon-link" aria-label="Cart">Bag (<span data-cart-count>0</span>)</a>
+    </div>
+  </div>
+</nav>
+
+<nav aria-label="breadcrumb" class="container pt-4">
+  <span class="tracked-caps notes"><a href="shop.html" style="color:var(--color-gold);">Shop</a> / Ambre &amp; Cèdre</span>
+</nav>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6 reveal">
+        <img src="https://images.unsplash.com/photo-1595425964272-3a6c0c516cf8?q=80&w=1200" class="w-100" alt="Ambre & Cèdre bottle">
+        <div class="row g-2 mt-2">
+          <div class="col-4"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?q=80&w=400" class="w-100" alt="Detail shot 1"></div>
+          <div class="col-4"><img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=400" class="w-100" alt="Detail shot 2"></div>
+          <div class="col-4"><img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=400" class="w-100" alt="Detail shot 3"></div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal">
+        <span class="badge-vera mb-3 d-inline-block">Amber</span>
+        <h1>Ambre &amp; Cèdre</h1>
+        <p class="price h4">$185</p>
+        <p style="color:#4a4740;">A warm, resinous amber wrapped in dry cedarwood and a whisper of vanilla — grounded, quiet, and long-wearing.</p>
+
+        <div class="my-4">
+          <label class="tracked-caps notes d-block mb-2">Size</label>
+          <div class="btn-group" role="group" aria-label="Size selector">
+            <input type="radio" class="btn-check" name="size" id="size50" checked>
+            <label class="btn btn-outline-dark rounded-0" for="size50">50ml</label>
+            <input type="radio" class="btn-check" name="size" id="size100">
+            <label class="btn btn-outline-dark rounded-0" for="size100">100ml</label>
+          </div>
+        </div>
+
+        <div class="d-flex gap-3 mb-5">
+          <button class="btn-primary" data-add-to-cart>Add to Cart</button>
+          <button class="btn-text" data-add-to-wishlist>&#9825; Add to Wishlist</button>
+        </div>
+
+        <div class="accordion" id="pdpAccordion">
+          <div class="accordion-item" style="border-radius:0; border-color:var(--border-hairline);">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" style="border-radius:0;" type="button" data-bs-toggle="collapse" data-bs-target="#notes">Fragrance Notes</button>
+            </h2>
+            <div id="notes" class="accordion-collapse collapse" data-bs-parent="#pdpAccordion">
+              <div class="accordion-body">
+                <strong>Top:</strong> Bergamot, pink pepper<br>
+                <strong>Heart:</strong> Amber, cedarwood<br>
+                <strong>Base:</strong> Vanilla, tonka bean
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item" style="border-radius:0; border-color:var(--border-hairline);">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" style="border-radius:0;" type="button" data-bs-toggle="collapse" data-bs-target="#ingredients">Ingredients</button>
+            </h2>
+            <div id="ingredients" class="accordion-collapse collapse" data-bs-parent="#pdpAccordion">
+              <div class="accordion-body">Alcohol Denat., Parfum, Aqua, Bergamot Oil, Amber Extract, Cedarwood Oil, Vanilla Absolute.</div>
+            </div>
+          </div>
+          <div class="accordion-item" style="border-radius:0; border-color:var(--border-hairline);">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" style="border-radius:0;" type="button" data-bs-toggle="collapse" data-bs-target="#shipping">Shipping &amp; Returns</button>
+            </h2>
+            <div id="shipping" class="accordion-collapse collapse" data-bs-parent="#pdpAccordion">
+              <div class="accordion-body">Complimentary shipping on orders over $150. Free returns within 30 days.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--bg-secondary);">
+  <div class="container">
+    <p class="eyebrow text-center">You May Also Like</p>
+    <h2 class="text-center mb-5">Related Fragrances</h2>
+    <div class="row g-4">
+      <div class="col-6 col-md-3 reveal">
+        <div class="product-card">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1615368144592-06f6ba3ba1a5?q=80&w=800" class="w-100" alt="Cuir & Tabac"></div>
+          <div class="body"><h3 class="h6 mb-1">Cuir &amp; Tabac</h3><p class="price mb-0">$225</p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="product-card">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=800" class="w-100" alt="Santal & Iris"></div>
+          <div class="body"><h3 class="h6 mb-1">Santal &amp; Iris</h3><p class="price mb-0">$210</p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="product-card">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=800" class="w-100" alt="Figue & Musc"></div>
+          <div class="body"><h3 class="h6 mb-1">Figue &amp; Musc</h3><p class="price mb-0">$165</p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="product-card">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?q=80&w=800" class="w-100" alt="Rose & Vetiver"></div>
+          <div class="body"><h3 class="h6 mb-1">Rose &amp; Vétiver</h3><p class="price mb-0">$195</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-vera">
+  <div class="container">
+    <div class="footer-bottom d-flex flex-wrap justify-content-between">
+      <span>&copy; 2026 Vera &amp; Co. All rights reserved.</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

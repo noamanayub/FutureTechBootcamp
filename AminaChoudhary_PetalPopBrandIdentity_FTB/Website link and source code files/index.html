@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetalPop — Cute Gifts & Accessories</title>
+    <!-- Google Fonts: Fredoka (Rounded headings), Poppins (Display & Logo), Quicksand & Nunito (Readable body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sticky Navigation Header -->
+    <header class="main-header" id="header">
+        <div class="nav-container">
+            <a href="#home" class="brand-logo" id="brand-logo-link">
+                <!-- Inline SVG Logo: Pink box + Smiley + 5 petals -->
+                <svg viewBox="0 0 100 100" class="logo-svg" alt="PetalPop Logo">
+                    <rect x="35" y="55" width="30" height="25" rx="5" fill="#F47FB2" />
+                    <path d="M 45 67 Q 50 72 55 67" stroke="#FFF3F8" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                    <!-- Left Lower Petal (Pink) -->
+                    <path d="M 36 54 C 22 52 18 64 33 62 C 36 62 40 58 36 54 Z" fill="#F47FB2" />
+                    <!-- Right Lower Petal (Pink) -->
+                    <path d="M 64 54 C 78 52 82 64 67 62 C 64 62 60 58 64 54 Z" fill="#F47FB2" />
+                    <!-- Left Upper Petal (Lavender) -->
+                    <path d="M 42 46 C 30 35 42 25 48 40 C 48 43 45 46 42 46 Z" fill="#9B7DF2" />
+                    <!-- Right Upper Petal (Lavender) -->
+                    <path d="M 58 46 C 70 35 58 25 52 40 C 52 43 55 46 58 46 Z" fill="#9B7DF2" />
+                    <!-- Central Petal (Pink) -->
+                    <path d="M 50 51 C 40 31 50 15 50 15 C 50 15 60 31 50 51 Z" fill="#F47FB2" />
+                </svg>
+                <div class="brand-text">
+                    <span class="brand-name">PetalPop</span>
+                    <span class="brand-tagline">Cute Gifts & Accessories</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="nav-links" id="desktop-nav" aria-label="Main Navigation">
+                <a href="#home" class="nav-link active" id="nav-home">Home</a>
+                <a href="#about" class="nav-link" id="nav-about">About Us</a>
+                <a href="#products" class="nav-link" id="nav-products">Products</a>
+                <a href="#contact" class="nav-link" id="nav-contact">Contact</a>
+            </nav>
+
+            <!-- Right Actions: Search Toggle, Wishlist, Mobile Hamburger -->
+            <div class="nav-actions">
+                <div class="search-bar-toggle" id="search-toggle-btn" title="Toggle Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <a href="#products" class="wishlist-trigger" id="wishlist-btn" title="View Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="wishlist-badge" id="wishlist-count">0</span>
+                </a>
+                <button class="hamburger-menu" id="hamburger-btn" aria-label="Toggle Navigation Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Inline Floating Search Bar (Toggles when clicked) -->
+        <div class="header-search-overlay" id="search-overlay">
+            <div class="search-overlay-container">
+                <input type="text" id="header-search-input" placeholder="Search for cute items (e.g. Mochi, Charm, Ring)...">
+                <button id="header-search-submit-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu (Slides in from the right) -->
+    <div class="mobile-drawer" id="mobile-menu-drawer">
+        <div class="drawer-header">
+            <span class="drawer-title">Menu</span>
+            <button class="drawer-close" id="drawer-close-btn">&times;</button>
+        </div>
+        <nav class="drawer-links" aria-label="Mobile Navigation">
+            <a href="#home" class="drawer-link active" id="mob-nav-home">Home</a>
+            <a href="#about" class="drawer-link" id="mob-nav-about">About Us</a>
+            <a href="#products" class="drawer-link" id="mob-nav-products">Products</a>
+            <a href="#contact" class="drawer-link" id="mob-nav-contact">Contact</a>
+        </nav>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="home" class="hero-section">
+            <!-- Animated pastel backgrounds shapes -->
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-subtitle">Step into a World of Joy</span>
+                    <h1 class="hero-title">Cute Gifts &amp; Accessories That Make Every Moment Bloom 🌸</h1>
+                    <p class="hero-description">
+                        PetalPop is a modern and cheerful brand dedicated to spreading smiles. Inspired by the beauty of blooming flowers and the magic of giving, we design high-appeal treasures, cute stationery, and lovable accessories.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#products" class="btn btn-primary" id="hero-cta-btn">Explore Catalog <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#about" class="btn btn-secondary" id="hero-secondary-btn">Our Story</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-card-wrapper">
+                        <!-- Main decorative mockup card -->
+                        <div class="hero-main-card">
+                            <div class="hero-image-overlay">
+                                <span class="badge-accent">Handcrafted</span>
+                            </div>
+                            <!-- A beautiful CSS-drawn gift box arrangement representing the product design -->
+                            <div class="illustration-box">
+                                <div class="decor-flower-pot">
+                                    <div class="flower-petal fp-1"></div>
+                                    <div class="flower-petal fp-2"></div>
+                                    <div class="flower-petal fp-3"></div>
+                                    <div class="flower-center"></div>
+                                    <div class="flower-pot-base"></div>
+                                </div>
+                                <div class="decor-gift-box">
+                                    <div class="box-lid"></div>
+                                    <div class="box-ribbon"></div>
+                                </div>
+                            </div>
+                            <div class="hero-card-info">
+                                <h3>Sakura Joy Box</h3>
+                                <p>Curated Soft Pastels &amp; Charms</p>
+                            </div>
+                        </div>
+
+                        <!-- Side small preview card -->
+                        <div class="hero-side-card">
+                            <div class="sparkle-icon"><i class="fa-solid fa-sparkles"></i></div>
+                            <span class="side-price">$19.99</span>
+                            <span class="side-title">Daisy Ring</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Brand Ethos Callouts Banner -->
+        <section class="ethos-section">
+            <div class="section-container">
+                <div class="ethos-grid">
+                    <div class="ethos-card">
+                        <div class="ethos-icon"><i class="fa-solid fa-gift"></i></div>
+                        <h3>Thoughtful Gifts</h3>
+                        <p>Beautifully packed accessories and charms ready to delight your loved ones.</p>
+                    </div>
+                    <div class="ethos-card">
+                        <div class="ethos-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>Kawaii Aesthetics</h3>
+                        <p>Lovingly designed elements inspired by blooming spring details and pastel palettes.</p>
+                    </div>
+                    <div class="ethos-card">
+                        <div class="ethos-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h3>Spreading Happiness</h3>
+                        <p>Even the smallest token has the power to light up a day and build a lasting connection.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. About Us Section -->
+        <section id="about" class="about-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Our Origin</span>
+                    <h2 class="section-title">The Story Behind PetalPop</h2>
+                    <p class="section-subtitle">Combining creativity, elegance, and happiness into items that inspire.</p>
+                </div>
+
+                <div class="about-content-grid">
+                    <div class="about-narrative-panel">
+                        <h3>Inspired by Blooming Flowers</h3>
+                        <p>
+                            PetalPop was born out of a simple idea: <strong>gifting should be an experience of absolute wonder</strong>. We combined the elegance of a flower in full bloom with the heart-fluttering suspense of opening a beautifully wrapped gift box. 
+                        </p>
+                        <p>
+                            Our team curates and designs accessories that are cute, memorable, and meaningful. From hand-packaged journals to glowing rings, every design is selected to radiate warmth and welcome positive vibes.
+                        </p>
+                        
+                        <!-- Timeline -->
+                        <div class="about-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2024</div>
+                                <h4 class="timeline-title">The Spark</h4>
+                                <p class="timeline-desc">First sketches of the signature box-and-flower logo style.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2025</div>
+                                <h4 class="timeline-title">First Bloom</h4>
+                                <p class="timeline-desc">Launched curated sticker collections and hand-poured daisy charms.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2026</div>
+                                <h4 class="timeline-title">Global Charm</h4>
+                                <p class="timeline-desc">Reaching over 10,000+ gift-lovers across the country.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Visual Panel (Core Values Grid) -->
+                    <div class="about-values-panel">
+                        <div class="values-grid">
+                            <div class="value-card">
+                                <div class="value-icon"><i class="fa-solid fa-pencil"></i></div>
+                                <h4>Creativity</h4>
+                                <p>Uniquely hand-drawn patterns and original accessory forms.</p>
+                            </div>
+                            <div class="value-card">
+                                <div class="value-icon"><i class="fa-solid fa-face-smile-beam"></i></div>
+                                <h4>Joy</h4>
+                                <p>Infusing bright energy, smiley motifs, and positive taglines.</p>
+                            </div>
+                            <div class="value-card">
+                                <div class="value-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                                <h4>Thoughtfulness</h4>
+                                <p>Crafting items with personal detail and durable, premium materials.</p>
+                            </div>
+                            <div class="value-card">
+                                <div class="value-icon"><i class="fa-solid fa-gem"></i></div>
+                                <h4>Elegance</h4>
+                                <p>Refined designs that complement both playful and professional settings.</p>
+                            </div>
+                            <div class="value-card">
+                                <div class="value-icon"><i class="fa-solid fa-circle-check"></i></div>
+                                <h4>Positivity</h4>
+                                <p>Promoting self-love and warm connections with others.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meet The Team Grid -->
+                <div class="team-section">
+                    <div class="section-header text-center small-header">
+                        <span class="section-badge">The Makers</span>
+                        <h3>Meet Our Creative Team</h3>
+                    </div>
+                    <div class="team-grid">
+                        <div class="team-member-card">
+                            <div class="team-member-avatar-wrapper">
+                                <!-- Styled Vector Avatar inside placeholder -->
+                                <div class="avatar-svg-placeholder">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="48" fill="#FFF8F2" stroke="#9B7DF2" stroke-width="2"/>
+                                        <circle cx="50" cy="40" r="16" fill="#F8C8DC"/>
+                                        <path d="M 50 20 Q 30 20 30 35 Q 40 32 50 32 Q 60 32 70 35 Q 70 20 50 20 Z" fill="#6B4F71" />
+                                        <path d="M 25 80 C 25 65, 35 60, 50 60 C 65 60, 75 65, 75 80 Z" fill="#9B7DF2" />
+                                        <circle cx="45" cy="40" r="2" fill="#6B4F71"/>
+                                        <circle cx="55" cy="40" r="2" fill="#6B4F71"/>
+                                        <path d="M 48 45 Q 50 48 52 45" stroke="#F47FB2" stroke-width="1.5" fill="none"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h4>Amna Choudhary</h4>
+                            <span class="team-role">Founder &amp; Creative Lead</span>
+                            <p class="team-desc">Passionate about design systems, cute aesthetics, and bringing joyful gifts to doorsteps everywhere.</p>
+                        </div>
+
+                        <div class="team-member-card">
+                            <div class="team-member-avatar-wrapper">
+                                <div class="avatar-svg-placeholder">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="48" fill="#FFF8F2" stroke="#F47FB2" stroke-width="2"/>
+                                        <circle cx="50" cy="40" r="16" fill="#F8C8DC"/>
+                                        <path d="M 50 18 Q 35 15 32 30 C 32 38 42 35 50 35 C 58 35 68 38 68 30 Q 65 15 50 18 Z" fill="#9B7DF2" />
+                                        <path d="M 25 80 C 25 65, 35 60, 50 60 C 65 60, 75 65, 75 80 Z" fill="#6B4F71" />
+                                        <circle cx="45" cy="40" r="2" fill="#FFF3F8"/>
+                                        <circle cx="55" cy="40" r="2" fill="#FFF3F8"/>
+                                        <path d="M 48 45 Q 50 47 52 45" stroke="#F47FB2" stroke-width="1.5" fill="none"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h4>Sana Khan</h4>
+                            <span class="team-role">Product Designer</span>
+                            <p class="team-desc">Crafts the delightful patterns, charms, and stationery illustrations that make our inventory pop.</p>
+                        </div>
+
+                        <div class="team-member-card">
+                            <div class="team-member-avatar-wrapper">
+                                <div class="avatar-svg-placeholder">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="48" fill="#FFF8F2" stroke="#6B4F71" stroke-width="2"/>
+                                        <circle cx="50" cy="42" r="15" fill="#F8C8DC"/>
+                                        <path d="M 33 42 Q 33 22 50 22 Q 67 22 67 42 C 67 44 60 40 50 40 C 40 40 33 44 33 42 Z" fill="#F47FB2" />
+                                        <path d="M 25 80 C 25 65, 35 60, 50 60 C 65 60, 75 65, 75 80 Z" fill="#F8C8DC" />
+                                        <circle cx="44" cy="40" r="2" fill="#6B4F71"/>
+                                        <circle cx="56" cy="40" r="2" fill="#6B4F71"/>
+                                        <path d="M 48 45 Q 50 48 52 45" stroke="#6B4F71" stroke-width="1.5" fill="none"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h4>Zainab Malik</h4>
+                            <span class="team-role">Curator &amp; Packaging Lead</span>
+                            <p class="team-desc">Ensures every box is wrapped with the ultimate touch of care, aesthetics, and personalized notes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonials Slider -->
+                <div class="testimonial-section">
+                    <div class="section-header text-center small-header">
+                        <span class="section-badge">Client Reviews</span>
+                        <h3>Hearts Spoken For PetalPop</h3>
+                    </div>
+                    <div class="testimonial-slider-container">
+                        <div class="testimonial-slides" id="testimonial-track">
+                            <!-- Slide 1 -->
+                            <div class="testimonial-slide active">
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="quote">"I ordered the Sakura Joy Box for my best friend's birthday and she cried! The packaging was so cute, and the flower logo sticker added the perfect personal touch."</p>
+                                <span class="client-name">Ayesha R.</span>
+                                <span class="client-title">Verified Shopper</span>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="testimonial-slide">
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="quote">"The plush Mochi Bunny is literally the softest thing I own. I have it sitting on my desk while I study. It brings so much cozy energy to my workspace!"</p>
+                                <span class="client-name">Ranya T.</span>
+                                <span class="client-title">Plushie Fanatic</span>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div class="testimonial-slide">
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                </div>
+                                <p class="quote">"Love their pastel pens and planner collections! Writing lists has actually become fun. The customer service was super friendly too."</p>
+                                <span class="client-name">Hira L.</span>
+                                <span class="client-title">Stationery Lover</span>
+                            </div>
+                        </div>
+
+                        <!-- Manual navigation buttons -->
+                        <div class="slider-controls">
+                            <button id="slider-prev-btn" class="slider-arrow" aria-label="Previous Review"><i class="fa-solid fa-arrow-left"></i></button>
+                            <div class="slider-indicators" id="slider-dots">
+                                <span class="dot active" data-index="0"></span>
+                                <span class="dot" data-index="1"></span>
+                                <span class="dot" data-index="2"></span>
+                            </div>
+                            <button id="slider-next-btn" class="slider-arrow" aria-label="Next Review"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. Products Catalog Section -->
+        <section id="products" class="products-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Cute Collection</span>
+                    <h2 class="section-title">Discover Our Joyful Catalog</h2>
+                    <p class="section-subtitle">Filter by category or search instantly to find your perfect cute accessory.</p>
+                </div>
+
+                <!-- Live Search & Filtering Controls -->
+                <div class="catalog-controls">
+                    <!-- Filters Grid -->
+                    <div class="filter-buttons" id="filter-buttons-container">
+                        <button class="filter-btn active" data-category="all">All Items</button>
+                        <button class="filter-btn" data-category="plushies">Plushies</button>
+                        <button class="filter-btn" data-category="stationery">Stationery</button>
+                        <button class="filter-btn" data-category="accessories">Accessories</button>
+                        <button class="filter-btn" data-category="gifts">Gift Sets</button>
+                    </div>
+
+                    <!-- Inner Search -->
+                    <div class="catalog-search-wrapper">
+                        <input type="text" id="catalog-search-input" placeholder="Search catalog...">
+                        <span class="search-clear-icon" id="search-clear-btn">&times;</span>
+                    </div>
+                </div>
+
+                <!-- Wishlist Quick Banner (Visible if filtered or active) -->
+                <div class="wishlist-status-banner" id="wishlist-filter-indicator">
+                    <span>Showing <strong id="filter-mode-text">All Products</strong></span>
+                    <button class="btn btn-text" id="wishlist-filter-toggle">Show Only My Wishlist (<span id="wishlist-filter-count">0</span>)</button>
+                </div>
+
+                <!-- Dynamic Grid for Catalog Cards -->
+                <div class="products-grid" id="products-catalog-grid">
+                    <!-- Dynamic rendering in app.js -->
+                    <div class="loading-state">
+                        <i class="fa-solid fa-spinner fa-spin"></i> Loading catalog items...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Interactive Contact Us & FAQ Section -->
+        <section id="contact" class="contact-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Get In Touch</span>
+                    <h2 class="section-title">Connect with PetalPop</h2>
+                    <p class="section-subtitle">We would love to hear from you! Write to us, locate our store, or read our FAQ.</p>
+                </div>
+
+                <div class="contact-container-grid">
+                    <!-- Left Column: Form -->
+                    <div class="contact-form-panel">
+                        <h3>Send Us a Happy Message</h3>
+                        <form id="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="form-name">Full Name <span class="required">*</span></label>
+                                <input type="text" id="form-name" name="name" placeholder="e.g. Sana Malik" required>
+                                <span class="error-msg" id="error-name">Name is required (at least 3 characters).</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="form-email" name="email" placeholder="e.g. name@example.com" required>
+                                <span class="error-msg" id="error-email">Please enter a valid email address.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-subject">Subject <span class="required">*</span></label>
+                                <select id="form-subject" name="subject" required>
+                                    <option value="" disabled selected>Select a subject...</option>
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Order Support">Order Support &amp; Tracking</option>
+                                    <option value="Wholesale">Wholesale &amp; Bulk Gifting</option>
+                                    <option value="Collabs">Creative Collaborations</option>
+                                </select>
+                                <span class="error-msg" id="error-subject">Please select a subject.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-message">Message <span class="required">*</span></label>
+                                <textarea id="form-message" name="message" rows="5" placeholder="Write your thoughts here..." required></textarea>
+                                <span class="error-msg" id="error-message">Message cannot be empty.</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                                Send Message <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Info, Location, Map & FAQs -->
+                    <div class="contact-details-panel">
+                        <div class="info-channels">
+                            <div class="channel-card">
+                                <div class="channel-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="channel-info">
+                                    <h4>Email Us</h4>
+                                    <a href="mailto:choudharyamna91@gmail.com" class="channel-link">choudharyamna91@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="channel-card">
+                                <div class="channel-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div class="channel-info">
+                                    <h4>Call Us</h4>
+                                    <a href="tel:+923080867447" class="channel-link">+92 308 0867447</a>
+                                </div>
+                            </div>
+                            <div class="channel-card">
+                                <div class="channel-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="channel-info">
+                                    <h4>Our HQ Studio</h4>
+                                    <p>Jameel Colony, Kabirwala, Multan</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Store Locator Map Simulation -->
+                        <div class="map-simulation-card">
+                            <div class="map-header">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <span>Interactive Store Locator (Simulated)</span>
+                            </div>
+                            <div class="map-display" id="simulated-map">
+                                <div class="map-pin">
+                                    <div class="pin-marker">
+                                        <svg viewBox="0 0 100 100" class="logo-svg small-logo">
+                                            <rect x="35" y="55" width="30" height="25" rx="5" fill="#F47FB2" />
+                                            <path d="M 50 51 C 40 31 50 15 50 15 C 50 15 60 31 50 51 Z" fill="#F47FB2" />
+                                        </svg>
+                                    </div>
+                                    <div class="pin-pulse"></div>
+                                </div>
+                                <div class="map-tooltip">
+                                    <strong>PetalPop Studio</strong><br>
+                                    Jameel Colony, Kabirwala
+                                </div>
+                            </div>
+                            <div class="map-footer-info">
+                                <span><i class="fa-regular fa-clock"></i> Hours: Mon-Sat: 10:00 AM – 7:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="faq-accordion-section">
+                    <div class="section-header text-center small-header">
+                        <span class="section-badge">Got Questions?</span>
+                        <h3>Frequently Asked Questions</h3>
+                    </div>
+                    <div class="accordion-container">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>What is the story behind the PetalPop logo?</span>
+                                <span class="accordion-icon"><i class="fa-solid fa-plus"></i></span>
+                            </button>
+                            <div class="accordion-body">
+                                <p>The PetalPop logo is a minimalist fusion of a blooming flower and a gift box. The flower represents natural beauty, freshness, and creativity, while the gift box stands for the excitement, joy, and thoughtfulness of giving and receiving surprises.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Do you ship accessories globally?</span>
+                                <span class="accordion-icon"><i class="fa-solid fa-plus"></i></span>
+                            </button>
+                            <div class="accordion-body">
+                                <p>Currently, our studio operates locally from Multan, shipping packages nationwide. We are planning to expand to international deliveries soon so stay tuned by joining our newsletter list below!</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Can I request custom packaging or gift notes?</span>
+                                <span class="accordion-icon"><i class="fa-solid fa-plus"></i></span>
+                            </button>
+                            <div class="accordion-body">
+                                <p>Yes! Every single package from PetalPop can include a hand-written card. During checkout checkout processes, or by writing to our email team with your order reference number, you can customize your messages.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>What materials do you use for jewelry &amp; rings?</span>
+                                <span class="accordion-icon"><i class="fa-solid fa-plus"></i></span>
+                            </button>
+                            <div class="accordion-body">
+                                <p>All accessories are curated using high-quality materials including gold-plated copper, stainless steel cores, and premium resin charms. They are designed to be skin-friendly, tarnish-resistant, and perfect for daily wear.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="section-container">
+            <div class="footer-grid">
+                <!-- Brand Bio -->
+                <div class="footer-column brand-column">
+                    <a href="#home" class="brand-logo footer-logo">
+                        <svg viewBox="0 0 100 100" class="logo-svg small-logo">
+                            <rect x="35" y="55" width="30" height="25" rx="5" fill="#F47FB2" />
+                            <path d="M 45 67 Q 50 72 55 67" stroke="#FFF3F8" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                            <path d="M 36 54 C 22 52 18 64 33 62 C 36 62 40 58 36 54 Z" fill="#F47FB2" />
+                            <path d="M 64 54 C 78 52 82 64 67 62 C 64 62 60 58 64 54 Z" fill="#F47FB2" />
+                            <path d="M 42 46 C 30 35 42 25 48 40 C 48 43 45 46 42 46 Z" fill="#9B7DF2" />
+                            <path d="M 58 46 C 70 35 58 25 52 40 C 52 43 55 46 58 46 Z" fill="#9B7DF2" />
+                            <path d="M 50 51 C 40 31 50 15 50 15 C 50 15 60 31 50 51 Z" fill="#F47FB2" />
+                        </svg>
+                        <span class="brand-name">PetalPop</span>
+                    </a>
+                    <p class="brand-bio">
+                        A modern and cheerful brand celebrating the joy of gifting. Our identity represents a blooming flower coming out of a gift box, symbolizing happiness, creativity, and elegance.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/petalpop" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://instagram.com/petalpop" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://pinterest.com/petalpop" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                        <a href="https://tiktok.com/@petalpop" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column links-column">
+                    <h3>Explore</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#products">Products Catalog</a></li>
+                        <li><a href="#contact">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Logo usage summary info (From Guidelines page 6) -->
+                <div class="footer-column logo-info-column">
+                    <h3>Logo Guidelines</h3>
+                    <p class="guideline-summary-text">
+                        Our primary full-color logo is designed for light background placements. A white variant exists for dark frames to maintain maximum accessibility and contrast ratios.
+                    </p>
+                    <div class="mini-logo-preview">
+                        <span class="preview-swatch swatch-light" title="Light Background Logo Placement">Aa</span>
+                        <span class="preview-swatch swatch-dark" title="Dark Background Logo Placement">Aa</span>
+                    </div>
+                </div>
+
+                <!-- Newsletter Subscription -->
+                <div class="footer-column newsletter-column">
+                    <h3>Join the Bloom Newsletter</h3>
+                    <p>Subscribe to receive product drops, discount codes, and creative packaging updates.</p>
+                    <form id="newsletter-form" class="newsletter-form-container" novalidate>
+                        <input type="email" id="newsletter-email" placeholder="Your email address" required>
+                        <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                    <span class="newsletter-feedback" id="newsletter-feedback-msg"></span>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 PetalPop Cute Gifts &amp; Accessories. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms &amp; Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 6. Interactive Product Detail Dialog (Quick View Modal) -->
+    <div class="modal-overlay" id="product-detail-modal">
+        <div class="modal-container">
+            <button class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">&times;</button>
+            <div class="modal-content-grid" id="modal-content-wrapper">
+                <!-- Will be dynamically injected inside app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Global Toast Notifications Container (For Wishlist, Newsletter, Form success) -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
