@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Eventify – Smart Event Management System"
+version = "1.0.0"
+id = "artifacts/eventify"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20484
+
+[services.development]
+run = "pnpm --filter @workspace/eventify run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/eventify", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/eventify/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20484"
+BASE_PATH = "/"

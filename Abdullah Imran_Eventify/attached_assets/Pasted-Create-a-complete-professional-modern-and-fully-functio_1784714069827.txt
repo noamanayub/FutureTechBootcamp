@@ -1,0 +1,505 @@
+Create a complete, professional, modern, and fully functional full-stack web application called "Eventify – Smart Event Management System".
+
+PROJECT INFORMATION
+
+Project Name: Eventify – Smart Event Management System
+Project Author: Abdullah Imran
+Project Developer: Abdullah Imran
+Project Owner: Abdullah Imran
+
+This project is created and developed by Abdullah Imran as a Computer Science university/college semester project.
+
+The project should be saved under the name Abdullah Imran – Eventify Smart Event Management System.
+
+If the platform requires a project author or developer name, use Abdullah Imran.
+
+Do not use any other person's name as the project author or developer.
+
+The website footer should display:
+
+© 2026 Eventify – Smart Event Management System | Developed by Abdullah Imran
+
+Build this as a real working application, not just a static frontend or UI mockup. The frontend, backend, database, authentication, event registration system, organizer dashboard, and admin dashboard must all be properly connected and functional.
+
+---
+
+TECH STACK
+
+Use a modern and reliable technology stack that works smoothly on Replit.
+
+Prefer:
+
+- Frontend: React.js with Vite
+- Styling: Tailwind CSS
+- Backend: Node.js with Express.js
+- Database: PostgreSQL
+- Authentication: Secure session-based authentication or JWT
+- REST APIs for communication between frontend and backend
+
+If Replit provides a better supported technology for any part of the application, use the most reliable option while keeping the project full-stack and fully functional.
+
+---
+
+WEBSITE PURPOSE
+
+Eventify is an online Event Management Platform created by Abdullah Imran.
+
+The platform allows users to discover upcoming events, view complete event details, register for events, and manage their registrations.
+
+Event Organizers can create and manage their events, while the Admin can manage the complete platform.
+
+The website should be suitable for a Computer Science semester project and should look professional enough to demonstrate during a university/college presentation and viva.
+
+---
+
+USER ROLES
+
+Create three user roles:
+
+1. Admin
+2. Event Organizer
+3. Normal User
+
+Implement proper role-based access control so that each user can only access the features allowed for their role.
+
+---
+
+PUBLIC WEBSITE
+
+Create a beautiful and professional responsive landing page with:
+
+- Modern navigation bar
+- Eventify logo and branding
+- Home
+- Explore Events
+- About Us
+- Contact Us
+- Login
+- Register
+
+The homepage should include:
+
+- Attractive hero section
+- Strong heading such as "Discover. Create. Experience."
+- Short description of Eventify
+- "Explore Events" button
+- "Create Event" button
+- Featured Events section
+- Upcoming Events section
+- Popular Event Categories
+- How It Works section
+- Why Choose Eventify section
+- Testimonials
+- Call-to-action section
+- Professional footer
+
+Use a modern, clean, attractive design with:
+
+- Smooth animations
+- Hover effects
+- Professional event cards
+- Icons
+- Responsive layouts
+- Mobile-friendly navigation
+
+The website must work properly on:
+
+- Desktop
+- Tablet
+- Mobile
+
+---
+
+EVENT CATEGORIES
+
+Include categories such as:
+
+- Conferences
+- Workshops
+- Seminars
+- Concerts
+- Sports
+- Technology
+- Education
+- Business
+- Entertainment
+- Other
+
+---
+
+EXPLORE EVENTS PAGE
+
+Create an Events page where users can browse all available events.
+
+Each event card should display:
+
+- Event image
+- Event title
+- Category
+- Date
+- Time
+- Location
+- Short description
+- Ticket price
+- Available seats
+- Organizer name
+- View Details button
+
+Add fully functional:
+
+- Search by event name
+- Filter by category
+- Filter by location
+- Filter by date
+- Sort by newest
+- Sort by price
+- Sort by popularity
+
+---
+
+EVENT DETAILS PAGE
+
+When a user opens an event, show:
+
+- Large event banner/image
+- Event title
+- Full description
+- Category
+- Date
+- Start time
+- End time
+- Venue
+- Location
+- Organizer information
+- Ticket price
+- Total seats
+- Available seats
+- Event schedule
+- Registration button
+
+Add a clear "Register Now" button.
+
+If the user is not logged in, redirect them to the login page before registration.
+
+If the event is full, disable registration and display:
+
+"Event Full"
+
+Prevent the same user from registering for the same event more than once.
+
+---
+
+USER AUTHENTICATION
+
+Create fully functional:
+
+- User Registration
+- Login
+- Logout
+- Forgot Password UI
+- Profile Management
+
+Registration fields:
+
+- Full Name
+- Email
+- Password
+- Confirm Password
+- Phone Number
+
+Validate all forms properly.
+
+Passwords must never be stored as plain text.
+
+Use secure password hashing.
+
+---
+
+NORMAL USER DASHBOARD
+
+Create a user dashboard where logged-in users can:
+
+- View profile
+- Edit profile
+- View registered events
+- View upcoming events
+- View past events
+- Cancel registration where allowed
+- View registration details
+- View unique registration ID
+
+After successful registration, show a confirmation page containing:
+
+- Event name
+- User name
+- Event date
+- Venue
+- Registration ID
+- Registration status
+
+---
+
+EVENT ORGANIZER DASHBOARD
+
+Create a separate Organizer Dashboard.
+
+Organizers should be able to:
+
+- Create new events
+- View their events
+- Edit events
+- Delete events
+- Publish/unpublish events
+- View registered participants
+- View total registrations
+- View available seats
+- View event statistics
+
+The Create Event form should include:
+
+- Event title
+- Description
+- Category
+- Event image
+- Date
+- Start time
+- End time
+- Venue
+- Location
+- Ticket price
+- Maximum seats
+- Event schedule
+
+Only the event owner or Admin should be allowed to edit or delete an event.
+
+---
+
+ADMIN DASHBOARD
+
+Create a professional Admin Dashboard with a sidebar navigation.
+
+Display statistics for:
+
+- Total Users
+- Total Organizers
+- Total Events
+- Total Registrations
+
+Admin should be able to:
+
+- View all users
+- View all organizers
+- View all events
+- Create events
+- Edit events
+- Delete events
+- Approve or reject events
+- Manage event categories
+- View all registrations
+- View contact messages
+- Block or unblock users
+
+Add charts and visual statistics for:
+
+- Monthly registrations
+- Events by category
+- User growth
+- Most popular events
+
+---
+
+EVENT REGISTRATION SYSTEM
+
+Build a complete working Event Registration System.
+
+When a user registers:
+
+1. Check if the user is logged in.
+2. Check if the event exists.
+3. Check if seats are available.
+4. Check if the user is already registered.
+5. Create the registration record.
+6. Decrease available seats.
+7. Generate a unique registration ID.
+8. Display a successful registration confirmation.
+
+When a user cancels a registration:
+
+- Update the registration status.
+- Increase available seats.
+- Prevent invalid cancellation.
+
+Make sure seat availability remains accurate and can never become negative.
+
+---
+
+DATABASE
+
+Create a PostgreSQL database with properly structured tables.
+
+Include tables for:
+
+- Users
+- Events
+- Event Categories
+- Registrations
+- Contact Messages
+
+Create proper relationships between all relevant tables.
+
+Use database migrations or a proper schema setup so the project can be easily initialized on Replit.
+
+---
+
+CONTACT PAGE
+
+Create a functional Contact Us page with:
+
+- Name
+- Email
+- Subject
+- Message
+
+Save submitted messages to the database.
+
+Admin should be able to view contact messages from the Admin Dashboard.
+
+---
+
+ABOUT PAGE
+
+Create a professional About Us page explaining:
+
+- What Eventify is
+- How the platform works
+- Benefits for users
+- Benefits for event organizers
+
+Mention that Eventify is developed by Abdullah Imran where appropriate.
+
+---
+
+SECURITY
+
+Implement:
+
+- Secure authentication
+- Password hashing
+- Protected routes
+- Role-based authorization
+- Input validation
+- Server-side validation
+- Proper error handling
+- Secure API endpoints
+- Protection against unauthorized access
+
+Do not expose sensitive information in the frontend.
+
+---
+
+UI/UX
+
+Use a consistent professional design system.
+
+The design should have:
+
+- Modern typography
+- Professional color palette
+- Responsive layouts
+- Event cards
+- Dashboard cards
+- Clean forms
+- Buttons with hover effects
+- Loading states
+- Empty states
+- Error states
+- Success notifications
+- Toast notifications
+- Confirmation dialogs before deleting data
+
+Make the navigation fully responsive with a mobile menu.
+
+---
+
+IMPORTANT FUNCTIONAL REQUIREMENTS
+
+Do not create fake buttons or placeholder functionality.
+
+Every important button must perform a real action.
+
+Make sure:
+
+- Frontend communicates with backend
+- Backend communicates with PostgreSQL database
+- Authentication works
+- Registration works
+- Login works
+- Logout works
+- Event CRUD works
+- Event registration works
+- Seat management works
+- User Dashboard works
+- Organizer Dashboard works
+- Admin Dashboard works
+- Search works
+- Filters work
+- Contact form works
+- Role-based permissions work
+
+Use realistic sample data.
+
+Seed the database with at least 8 sample events from different categories for testing.
+
+---
+
+PROJECT QUALITY
+
+Write clean, maintainable, and well-organized code.
+
+Separate frontend and backend logic properly.
+
+Use reusable components wherever possible.
+
+Add comments only where helpful.
+
+Do not leave unfinished features or broken links.
+
+Before finishing, test the complete application and fix all errors.
+
+Make sure the project runs successfully on Replit without unnecessary manual configuration.
+
+Create a clear README file containing:
+
+- Project overview
+- Project author: Abdullah Imran
+- Project features
+- Technology stack
+- Installation/setup instructions
+- Database setup
+- Environment variables required
+- How to run the application
+- Demo login credentials for Admin, Organizer, and User
+
+Finally, run the application and verify:
+
+- All pages load correctly
+- Database connection works
+- User registration works
+- Login works
+- Event creation works
+- Event editing works
+- Event deletion works
+- Event registration works
+- Seat management works
+- Admin dashboard works
+- Organizer dashboard works
+- User dashboard works
+- Search and filters work
+- Contact form works
+- Role-based permissions work
+
+Fix all errors before considering the project complete.
+
+The final result should be a polished, professional, fully functional Event Management System named Eventify – Smart Event Management System, created and developed by Abdullah Imran, suitable for a Computer Science university/college semester project and ready to be demonstrated during a project presentation and viva.
+
+If a Replit deployment or publishing step is required, use Abdullah Imran as the project author/developer name wherever the platform allows it. Do not claim or display ownership of any third-party assets or copyrighted material. Use only properly licensed or free-to-use images and icons.

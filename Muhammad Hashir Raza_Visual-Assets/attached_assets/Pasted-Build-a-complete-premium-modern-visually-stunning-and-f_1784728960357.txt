@@ -1,0 +1,993 @@
+Build a complete, premium, modern, visually stunning, and fully functional full-stack web application called:
+
+WasteWise – Smart Waste Management System
+
+Developed by Muhammad Hashir Raza
+
+The project owner and developer name is Muhammad Hashir Raza.
+
+Use the name Muhammad Hashir Raza prominently but professionally in the project branding, About section, and footer.
+
+The website footer should display:
+
+© 2026 WasteWise – Smart Waste Management System | Developed by Muhammad Hashir Raza
+
+This project is being created as a professional Computer Science university/college semester project.
+
+The goal of WasteWise is to provide a smart digital platform that helps communities manage waste responsibly, report garbage-related issues, improve recycling awareness, and connect citizens with waste management services.
+
+Build this as a real, fully functional full-stack application, not a static website or UI prototype.
+
+The frontend, backend, database, authentication, admin portal, user dashboard, complaint system, waste collection system, and analytics must all work together.
+
+---
+
+1. TECHNOLOGY STACK
+
+Use a modern technology stack that works reliably on Replit.
+
+Preferred stack:
+
+Frontend
+
+- React.js
+- Vite
+- Tailwind CSS
+- JavaScript or TypeScript
+- Framer Motion for animations
+- Lucide React or another modern icon library
+
+Backend
+
+- Node.js
+- Express.js
+- RESTful APIs
+
+Database
+
+Use PostgreSQL with a clean relational database structure.
+
+Authentication
+
+Implement secure authentication with:
+
+- Session-based authentication or JWT
+- Secure password hashing
+- Role-based access control
+
+Roles:
+
+1. Admin
+2. Waste Management Staff
+3. Registered User
+
+Use environment variables for sensitive configuration.
+
+If Replit provides a more suitable built-in technology, use the most reliable option while maintaining the same functionality.
+
+---
+
+2. BRANDING AND VISUAL IDENTITY
+
+The website should have a premium environmental and technology-focused visual identity.
+
+Project name:
+
+WasteWise
+
+Subtitle:
+
+Smart Waste Management System
+
+Developer:
+
+Muhammad Hashir Raza
+
+Create a professional WasteWise logo using a combination of:
+
+- Recycling concept
+- Leaf
+- Smart technology
+- Clean city/environment theme
+
+Do not use copyrighted logos or images.
+
+Use free-to-use or generated visual assets.
+
+---
+
+3. PREMIUM COLOR PALETTE
+
+Create an elegant environmental color system.
+
+Primary colors:
+
+- Deep Forest Green
+- Emerald Green
+- Fresh Green
+- Soft Mint
+
+Supporting colors:
+
+- Clean White
+- Light Gray
+- Dark Charcoal
+
+Use accent colors for:
+
+- Success
+- Warning
+- Error
+- Information
+
+The overall visual style should feel:
+
+Premium + Modern + Clean + Eco-Friendly + Technology-Driven
+
+Avoid making the website look childish or overly colorful.
+
+Use gradients carefully.
+
+Create:
+
+- Soft green gradients
+- Glassmorphism cards where appropriate
+- Subtle shadows
+- Rounded modern cards
+- Beautiful hover effects
+
+Maintain excellent contrast and accessibility.
+
+---
+
+4. ANIMATIONS AND GRAPHICS
+
+Make the website visually impressive.
+
+Use smooth animations with Framer Motion or equivalent.
+
+Include:
+
+- Smooth page transitions
+- Fade-in animations
+- Slide-up animations
+- Scroll reveal animations
+- Animated statistics
+- Hover animations
+- Interactive cards
+- Button micro-interactions
+- Animated counters
+- Smooth dashboard transitions
+- Loading animations
+- Skeleton loaders
+- Modal animations
+- Toast notifications
+
+Add subtle environmental graphics such as:
+
+- Animated leaves
+- Recycling symbols
+- Clean city illustrations
+- Waste collection illustrations
+- Recycling process graphics
+
+Animations must remain smooth and professional.
+
+Do not overuse animations.
+
+The website should remain fast and responsive.
+
+---
+
+5. HOME PAGE
+
+Create a premium landing page.
+
+The hero section should have:
+
+Large heading:
+
+"Building Cleaner Communities Through Smarter Waste Management."
+
+Supporting text:
+
+"WasteWise connects citizens, communities, and waste management services to create cleaner, healthier, and more sustainable environments."
+
+Add buttons:
+
+Report Waste Issue
+
+Explore Waste Solutions
+
+Use a visually stunning environmental background or modern illustration.
+
+Include animated statistics:
+
+- Waste Issues Reported
+- Issues Resolved
+- Recycling Centers
+- Active Community Members
+
+Add a floating dashboard-style visual or animated statistics panel.
+
+---
+
+6. HOME PAGE SECTIONS
+
+Create these sections:
+
+Why WasteWise?
+
+Explain how the platform helps:
+
+- Report waste problems
+- Improve waste collection
+- Promote recycling
+- Build community awareness
+- Connect citizens with services
+
+How It Works
+
+Create a 4-step process:
+
+1. Spot a Waste Issue
+2. Report the Problem
+3. Waste Team Reviews It
+4. Issue Gets Resolved
+
+Use animated icons.
+
+Waste Categories
+
+Show categories:
+
+- Household Waste
+- Plastic Waste
+- Electronic Waste
+- Organic Waste
+- Medical Waste
+- Construction Waste
+
+Recycling Awareness
+
+Create educational cards explaining:
+
+- Reduce
+- Reuse
+- Recycle
+
+Community Impact
+
+Display statistics with animated counters.
+
+Latest Community Reports
+
+Show recent verified reports.
+
+Environmental Tips
+
+Show useful tips for reducing waste.
+
+Call to Action
+
+Create a powerful final section:
+
+"Together, We Can Build a Cleaner Tomorrow."
+
+Button:
+
+Join WasteWise
+
+---
+
+7. NAVIGATION BAR
+
+Create a responsive navigation bar.
+
+Menu:
+
+- Home
+- Report Waste
+- Waste Map
+- Collection Schedule
+- Recycling Guide
+- Community
+- About
+- Contact
+- Login
+- Register
+
+For logged-in users:
+
+- Dashboard
+- My Reports
+- Profile
+- Logout
+
+For Admin:
+
+- Admin Portal
+
+Make the navigation sticky while scrolling.
+
+Add a responsive mobile menu.
+
+---
+
+8. USER REGISTRATION AND LOGIN
+
+Create a complete authentication system.
+
+Registration fields:
+
+- Full Name
+- Email
+- Phone Number
+- Password
+- Confirm Password
+- City
+- Area
+
+Login:
+
+- Email
+- Password
+
+Include:
+
+- Forgot Password UI
+- Password validation
+- Secure password hashing
+- Logout
+- Session management
+
+Do not store passwords in plain text.
+
+---
+
+9. USER DASHBOARD
+
+Create a beautiful user dashboard.
+
+Display:
+
+- Total Reports
+- Pending Reports
+- Resolved Reports
+- Recycling Contributions
+
+Dashboard sections:
+
+My Reports
+
+Show:
+
+- Report ID
+- Waste Type
+- Location
+- Date
+- Status
+
+Statuses:
+
+- Pending
+- Under Review
+- Assigned
+- In Progress
+- Resolved
+- Rejected
+
+Users should be able to click a report and view its complete details.
+
+---
+
+10. REPORT WASTE ISSUE
+
+Create a powerful waste reporting system.
+
+Users should be able to submit:
+
+- Waste Category
+- Title
+- Description
+- Upload Image
+- Location
+- Address
+- City
+- Area
+- Date
+
+Add location selection.
+
+If possible, integrate an interactive map.
+
+Users should be able to place a location marker on the map.
+
+After submission:
+
+- Generate unique Report ID
+- Save report to database
+- Show confirmation
+- Display report status
+
+Example:
+
+Report #WW-2026-0001
+
+---
+
+11. WASTE ISSUE TRACKING
+
+Create a tracking system.
+
+Users should be able to track reports using:
+
+- Report ID
+- Email
+
+Show a timeline:
+
+Reported → Under Review → Assigned → In Progress → Resolved
+
+Use animated timeline graphics.
+
+---
+
+12. WASTE MAP
+
+Create an interactive Waste Issue Map.
+
+Display reported waste locations using map markers.
+
+Different markers should represent:
+
+- Pending
+- In Progress
+- Resolved
+
+Allow users to filter by:
+
+- Waste Type
+- Status
+- Location
+- Date
+
+If a map API requires a key, configure it using an environment variable and provide a clear setup instruction.
+
+---
+
+13. WASTE COLLECTION SCHEDULE
+
+Create a Collection Schedule page.
+
+Users can select:
+
+- City
+- Area
+- Waste Type
+
+Display:
+
+- Collection Day
+- Collection Time
+- Waste Type
+- Next Collection Date
+
+Add reminder UI.
+
+---
+
+14. RECYCLING GUIDE
+
+Create an interactive Recycling Guide.
+
+Categories:
+
+- Plastic
+- Paper
+- Glass
+- Metal
+- Electronics
+- Organic Waste
+
+For each category show:
+
+- What can be recycled
+- What cannot be recycled
+- How to dispose of it
+- Environmental impact
+
+Use beautiful illustrations and interactive cards.
+
+---
+
+15. RECYCLING CENTERS
+
+Create a page showing nearby recycling centers.
+
+Display:
+
+- Center Name
+- Address
+- Accepted Materials
+- Opening Hours
+- Contact Information
+- Location
+
+Add search and filtering.
+
+If map functionality is available, display centers on a map.
+
+---
+
+16. COMMUNITY SECTION
+
+Create a community impact page.
+
+Display:
+
+- Total Reports
+- Issues Resolved
+- Waste Collected
+- Recycling Contributions
+
+Create a leaderboard for community participation.
+
+Show:
+
+- Top Contributors
+- Most Active Areas
+- Monthly Community Impact
+
+Do not expose sensitive personal information.
+
+---
+
+17. ADMIN PORTAL
+
+Create a completely separate professional Admin Portal.
+
+Admin dashboard should have a premium layout with:
+
+- Sidebar
+- Top navigation
+- Notifications
+- Admin profile
+- Search
+- Responsive mobile layout
+
+Dashboard statistics:
+
+- Total Users
+- Total Waste Reports
+- Pending Reports
+- Resolved Reports
+- Active Staff
+- Recycling Centers
+- Total Waste Collected
+
+Add interactive charts:
+
+- Reports by Month
+- Reports by Waste Type
+- Reports by Area
+- Resolution Rate
+- Monthly Waste Collection
+- Recycling Trends
+
+Use charts with a clean professional design.
+
+---
+
+18. ADMIN REPORT MANAGEMENT
+
+Admin should be able to:
+
+- View all reports
+- Search reports
+- Filter reports
+- View report details
+- Verify reports
+- Reject reports
+- Assign reports to staff
+- Change status
+- Add admin notes
+- Mark reports as resolved
+
+Admin must be able to view uploaded images.
+
+---
+
+19. STAFF MANAGEMENT
+
+Admin can:
+
+- Add waste management staff
+- Edit staff
+- Remove staff
+- Assign reports
+- View staff workload
+
+Staff can:
+
+- View assigned reports
+- Update report status
+- Add progress notes
+- Mark issues as resolved
+
+---
+
+20. USER MANAGEMENT
+
+Admin can:
+
+- View users
+- Search users
+- View user details
+- Block users
+- Unblock users
+- Change user roles
+
+Use confirmation dialogs for sensitive actions.
+
+---
+
+21. COLLECTION MANAGEMENT
+
+Admin can manage:
+
+- Collection schedules
+- Collection areas
+- Waste categories
+- Collection teams
+- Collection routes
+
+Allow admin to:
+
+- Add
+- Edit
+- Delete
+- Activate
+- Deactivate
+
+---
+
+22. RECYCLING CENTER MANAGEMENT
+
+Admin can:
+
+- Add recycling centers
+- Edit recycling centers
+- Delete recycling centers
+- Manage accepted materials
+- Update opening hours
+- Update contact details
+
+---
+
+23. CONTACT SYSTEM
+
+Create a Contact Us page.
+
+Fields:
+
+- Name
+- Email
+- Subject
+- Message
+
+Save messages to the database.
+
+Admin can view and manage messages.
+
+---
+
+24. DATABASE STRUCTURE
+
+Create a properly normalized PostgreSQL database.
+
+Include tables:
+
+Users
+
+- ID
+- Name
+- Email
+- Phone
+- Password Hash
+- City
+- Area
+- Role
+- Status
+- Created At
+
+Waste Reports
+
+- ID
+- Report Number
+- User ID
+- Category
+- Title
+- Description
+- Image
+- Address
+- City
+- Area
+- Latitude
+- Longitude
+- Status
+- Assigned Staff
+- Admin Notes
+- Created At
+- Updated At
+- Resolved At
+
+Waste Categories
+
+Collection Schedules
+
+Recycling Centers
+
+Staff
+
+Report Updates
+
+Contact Messages
+
+Notifications
+
+Create proper foreign-key relationships.
+
+---
+
+25. NOTIFICATIONS
+
+Create a notification system.
+
+Notify users when:
+
+- Report submitted
+- Report verified
+- Report assigned
+- Status changed
+- Report resolved
+
+Show notifications inside the user dashboard.
+
+---
+
+26. ADMIN ANALYTICS
+
+Create an advanced analytics dashboard.
+
+Show:
+
+- Total reports
+- Resolution percentage
+- Average resolution time
+- Waste category distribution
+- Area-based reports
+- Monthly trends
+
+Use interactive charts.
+
+Allow admin to filter analytics by:
+
+- Date range
+- City
+- Area
+- Waste category
+
+---
+
+27. SECURITY
+
+Implement:
+
+- Secure authentication
+- Password hashing
+- Protected routes
+- Role-based access control
+- Input validation
+- Server-side validation
+- Secure API endpoints
+- File upload validation
+- Proper error handling
+- Rate limiting where appropriate
+- Protection against unauthorized access
+
+Do not expose sensitive information.
+
+---
+
+28. RESPONSIVE DESIGN
+
+The entire application must be fully responsive.
+
+Test for:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+The mobile experience should be excellent.
+
+---
+
+29. ACCESSIBILITY
+
+Follow good accessibility practices.
+
+Include:
+
+- Proper labels
+- Keyboard navigation
+- Good color contrast
+- Alt text for images
+- Accessible buttons
+- Clear error messages
+
+---
+
+30. PERFORMANCE
+
+Optimize the application for performance.
+
+Use:
+
+- Lazy loading
+- Optimized images
+- Efficient API requests
+- Pagination
+- Database indexing where needed
+- Loading states
+- Skeleton loaders
+
+---
+
+31. ERROR HANDLING
+
+Create friendly error pages.
+
+Include:
+
+- 404 Not Found
+- 403 Unauthorized
+- 500 Server Error
+
+Show useful error messages.
+
+Never expose backend stack traces to users.
+
+---
+
+32. SAMPLE DATA
+
+Create realistic seed data.
+
+Include:
+
+- At least 10 sample users
+- At least 15 waste reports
+- At least 10 waste categories
+- At least 5 collection schedules
+- At least 5 recycling centers
+- Sample admin account
+- Sample staff account
+
+Create demo login credentials and document them in README.
+
+---
+
+33. PROJECT STRUCTURE
+
+Organize the code professionally.
+
+Frontend:
+
+- Components
+- Pages
+- Layouts
+- Hooks
+- Services
+- API
+- Assets
+- Styles
+
+Backend:
+
+- Routes
+- Controllers
+- Models
+- Middleware
+- Services
+- Database
+- Config
+- Utils
+
+Use reusable components and maintainable code.
+
+---
+
+34. FINAL REQUIREMENTS
+
+This must be a real working full-stack application.
+
+Do not create:
+
+- Fake buttons
+- Dummy dashboards
+- Static statistics
+- Non-functional forms
+- Placeholder admin features
+
+All major features must work with the backend and database.
+
+Before completing the project:
+
+1. Install all dependencies.
+2. Configure the database.
+3. Run database migrations.
+4. Seed sample data.
+5. Start the application.
+6. Test all major pages.
+7. Test authentication.
+8. Test user registration.
+9. Test waste reporting.
+10. Test report tracking.
+11. Test admin functions.
+12. Test staff functions.
+13. Test database operations.
+14. Fix all errors.
+15. Ensure the project runs successfully on Replit.
+
+Create a complete README with:
+
+- Project Name
+- Project Description
+- Developer: Muhammad Hashir Raza
+- Features
+- Technology Stack
+- Installation Instructions
+- Database Setup
+- Environment Variables
+- API Overview
+- Demo Credentials
+- How to Run
+- Future Improvements
+
+---
+
+FINAL BRANDING
+
+The final website must be branded as:
+
+WasteWise – Smart Waste Management System
+
+Developed by Muhammad Hashir Raza
+
+Use the developer name Muhammad Hashir Raza professionally in:
+
+- Website footer
+- About section
+- README
+- Project metadata where applicable
+
+The final product should look like a premium real-world environmental technology platform, not a basic student project.
+
+The design should feel similar in quality to a modern startup product, with:
+
+- Premium UI
+- Excellent typography
+- High-quality graphics
+- Smooth animations
+- Professional dashboards
+- Interactive maps
+- Beautiful data visualization
+- Responsive design
+- Excellent user experience
+
+The primary goal is to create a platform that can genuinely help communities report waste problems, improve waste collection, encourage recycling, and promote cleaner and healthier environments.
+
+Build the entire project now and ensure that all frontend, backend, database, authentication, admin portal, staff portal, user dashboard, waste reporting, tracking, analytics, and management features are fully integrated and functional.
