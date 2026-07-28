@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Manage AI employees in AgentHQ AI with roles, skills, performance, and mission assignments.">
+  <title>AI Employees | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/agent.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="AgentHQ AI landing page">
+          <span class="brand-mark">A</span>
+          <span>
+            <strong>AgentHQ AI</strong>
+            <small>Command Center</small>
+          </span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-sidebar aria-label="Close sidebar">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Application navigation">
+        <a href="dashboard.html" data-nav-link><span class="nav-icon">D</span>Dashboard</a>
+        <a href="workspace.html" data-nav-link><span class="nav-icon">W</span>Workspaces</a>
+        <a href="agent.html" data-nav-link><span class="nav-icon">A</span>Agents</a>
+        <a href="mission.html" data-nav-link><span class="nav-icon">M</span>Missions</a>
+        <a href="templates.html" data-nav-link><span class="nav-icon">T</span>Templates</a>
+        <a href="analytics.html" data-nav-link><span class="nav-icon">R</span>Analytics</a>
+        <a href="notifications.html" data-nav-link><span class="nav-icon">N</span>Notifications<span class="nav-badge" data-notif-badge hidden>0</span></a>
+        <a href="knowledge.html" data-nav-link><span class="nav-icon">K</span>Knowledge</a>
+        <a href="marketplace.html" data-nav-link><span class="nav-icon">P</span>Marketplace</a>
+        <a href="settings.html" data-nav-link><span class="nav-icon">S</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="session-chip">
+          <span class="session-avatar" data-session-chip-initials>A</span>
+          <span>
+            <strong data-session-chip-name>Operator</strong>
+            <small data-session-chip-email></small>
+          </span>
+        </div>
+        <div class="org-badge">
+          <span data-org-name>My Organization</span>
+          <small><span data-org-role>Owner</span> &middot; <span data-org-plan>Pro</span> Plan</small>
+        </div>
+        <span class="card-kicker">Workforce</span>
+        <strong>AI Employees</strong>
+        <p>Specialize agents by department, role, and skills.</p>
+        <button class="button button-soft" type="button" data-logout>Log out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+
+    <main class="main">
+      <div id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-sidebar-trigger" type="button" data-open-sidebar aria-label="Open sidebar">
+            <span aria-hidden="true">=</span>
+          </button>
+          <a class="back-to-website" href="index.html">&larr; <span>Back to Website</span></a>
+          <div>
+            <p class="page-eyebrow">AI workforce</p>
+            <h1>AI Employees</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="search-box" for="agentSearch">
+            <span aria-hidden="true">⌕</span>
+            <input id="agentSearch" type="search" placeholder="Search agents, roles, skills" data-search>
+          </label>
+          <a class="icon-button notif-bell" href="notifications.html" data-nav-link data-notif-bell aria-label="Notifications">
+            <span aria-hidden="true">&#128276;</span>
+            <span class="notif-badge" data-notif-badge hidden>0</span>
+          </a>
+          <button class="icon-button" type="button" data-toggle-theme aria-label="Toggle theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <button class="button button-primary" type="button" data-create-agent>Hire AI employee</button>
+        </div>
+      </header>
+
+      <section class="hero-panel agent-hero">
+        <div>
+          <span class="section-kicker">Specialized operators</span>
+          <h2>Hire AI employees with clear roles, skills, and performance signals.</h2>
+          <p>Track workload, success rate, assigned missions, and live working status across every workspace.</p>
+        </div>
+        <div class="hero-mini-stats" data-agent-summary></div>
+      </section>
+
+      <section class="toolbar-row">
+        <div class="filter-row" aria-label="Agent filters">
+          <button class="active" type="button" data-filter="all">All</button>
+          <button type="button" data-filter="active">Active</button>
+          <button type="button" data-filter="working">Working</button>
+          <button type="button" data-filter="idle">Idle</button>
+          <button type="button" data-filter="offline">Offline</button>
+        </div>
+        <p class="result-count" data-result-count>0 agents</p>
+      </section>
+
+      <section class="agent-grid" data-agent-grid></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <div id="page-overlays">
+  <div class="modal" data-modal aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="agentModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">AI employee builder</span>
+          <h2 id="agentModalTitle">Hire AI employee</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal aria-label="Close modal">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+      <form class="mission-form" data-agent-form>
+        <input type="hidden" name="id" value="">
+        <label>
+          Agent name
+          <input type="text" name="name" placeholder="Atlas" required>
+        </label>
+        <label>
+          Role
+          <input type="text" name="role" placeholder="Strategy Analyst" required>
+        </label>
+        <label>
+          Department
+          <input type="text" name="department" placeholder="Strategy" required>
+        </label>
+        <label>
+          Workspace
+          <select name="workspaceId" data-workspace-select required></select>
+        </label>
+        <label>
+          Skills
+          <input type="text" name="skills" placeholder="Research, Positioning, Forecasting" required>
+        </label>
+        <div class="form-grid-two">
+          <label>
+            Availability
+            <select name="availability" required>
+              <option value="full_time">Full-time</option>
+              <option value="part_time">Part-time</option>
+              <option value="on_call">On-call</option>
+            </select>
+          </label>
+          <label>
+            Experience level
+            <select name="experience" required>
+              <option value="junior">Junior</option>
+              <option value="mid">Mid-level</option>
+              <option value="senior">Senior</option>
+              <option value="expert">Expert</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Description
+          <textarea name="description" rows="3" placeholder="What this AI employee is responsible for."></textarea>
+        </label>
+        <label>
+          Status
+          <select name="status" required>
+            <option value="active">Active</option>
+            <option value="working">Working</option>
+            <option value="idle">Idle</option>
+            <option value="offline">Offline</option>
+          </select>
+        </label>
+        <label>
+          Avatar tone
+          <select name="avatarTone" required>
+            <option value="blue">Blue</option>
+            <option value="cyan">Cyan</option>
+            <option value="green">Green</option>
+            <option value="purple">Purple</option>
+            <option value="yellow">Yellow</option>
+          </select>
+        </label>
+        <div class="form-grid-two">
+          <label>
+            Workload %
+            <input type="number" name="workload" min="0" max="100" value="45">
+          </label>
+          <label>
+            Success rate %
+            <input type="number" name="successRate" min="0" max="100" value="88">
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-modal>Cancel</button>
+          <button class="button button-primary" type="submit">Hire AI employee</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

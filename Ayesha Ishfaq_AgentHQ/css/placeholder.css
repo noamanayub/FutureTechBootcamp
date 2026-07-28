@@ -1,0 +1,58 @@
+.placeholder-panel {
+  padding: 42px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(34, 211, 238, 0.06)),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.placeholder-badge {
+  display: inline-flex;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.placeholder-panel h2 {
+  max-width: 640px;
+  margin: 0 auto 14px;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.placeholder-panel p {
+  max-width: 620px;
+  margin: 0 auto 24px;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+.placeholder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .placeholder-panel {
+    padding: 26px 18px;
+  }
+
+  .placeholder-actions {
+    flex-direction: column;
+  }
+
+  .placeholder-actions .button {
+    width: 100%;
+  }
+}

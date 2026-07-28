@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Open a single AgentHQ AI workspace: overview, AI employees, missions, activity, analytics, and settings.">
+  <title>Workspace | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/agent.css">
+  <link rel="stylesheet" href="css/mission.css">
+  <link rel="stylesheet" href="css/analytics.css">
+  <link rel="stylesheet" href="css/workspace-detail.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="AgentHQ AI landing page">
+          <span class="brand-mark">A</span>
+          <span>
+            <strong>AgentHQ AI</strong>
+            <small>Command Center</small>
+          </span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-sidebar aria-label="Close sidebar">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Application navigation">
+        <a href="dashboard.html" data-nav-link><span class="nav-icon">D</span>Dashboard</a>
+        <a class="active" href="workspace.html" data-nav-link><span class="nav-icon">W</span>Workspaces</a>
+        <a href="agent.html" data-nav-link><span class="nav-icon">A</span>Agents</a>
+        <a href="mission.html" data-nav-link><span class="nav-icon">M</span>Missions</a>
+        <a href="templates.html" data-nav-link><span class="nav-icon">T</span>Templates</a>
+        <a href="analytics.html" data-nav-link><span class="nav-icon">R</span>Analytics</a>
+        <a href="notifications.html" data-nav-link><span class="nav-icon">N</span>Notifications<span class="nav-badge" data-notif-badge hidden>0</span></a>
+        <a href="knowledge.html" data-nav-link><span class="nav-icon">K</span>Knowledge</a>
+        <a href="marketplace.html" data-nav-link><span class="nav-icon">P</span>Marketplace</a>
+        <a href="settings.html" data-nav-link><span class="nav-icon">S</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="session-chip">
+          <span class="session-avatar" data-session-chip-initials>A</span>
+          <span>
+            <strong data-session-chip-name>Operator</strong>
+            <small data-session-chip-email></small>
+          </span>
+        </div>
+        <div class="org-badge">
+          <span data-org-name>My Organization</span>
+          <small><span data-org-role>Owner</span> &middot; <span data-org-plan>Pro</span> Plan</small>
+        </div>
+        <span class="card-kicker">Current plan</span>
+        <strong>Pro Workspace</strong>
+        <p>Unlimited workspaces with local demo persistence.</p>
+        <button class="button button-soft" type="button" data-logout>Log out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+
+    <main class="main">
+      <div id="main-content">
+
+        <a class="detail-back" href="workspace.html">&larr; Back to Workspaces</a>
+
+        <header class="topbar detail-header">
+          <div class="detail-identity">
+            <button class="icon-button mobile-sidebar-trigger" type="button" data-open-sidebar aria-label="Open sidebar">
+              <span aria-hidden="true">=</span>
+            </button>
+          <a class="back-to-website" href="index.html">&larr; <span>Back to Website</span></a>
+            <div class="workspace-logo cyan" data-detail-logo>W</div>
+            <div>
+              <p class="page-eyebrow">Workspace</p>
+              <h1 data-detail-name>Loading workspace...</h1>
+            </div>
+          </div>
+
+          <div class="detail-actions">
+            <a class="icon-button notif-bell" href="notifications.html" data-nav-link data-notif-bell aria-label="Notifications">
+              <span aria-hidden="true">&#128276;</span>
+              <span class="notif-badge" data-notif-badge hidden>0</span>
+            </a>
+            <button class="icon-button" type="button" data-toggle-theme aria-label="Toggle theme">
+              <span aria-hidden="true">&#9680;</span>
+            </button>
+            <button class="button button-primary" type="button" data-tab-goto="employees" data-create-agent>Hire AI employee</button>
+            <button class="button button-secondary" type="button" data-tab-goto="missions" data-create-mission>Assign mission</button>
+          </div>
+        </header>
+
+        <nav class="detail-tabs" aria-label="Workspace sections" data-detail-tabs>
+          <button type="button" class="active" data-tab="overview">Overview</button>
+          <button type="button" data-tab="employees">AI Employees</button>
+          <button type="button" data-tab="missions">Missions</button>
+          <button type="button" data-tab="activity">Activity Timeline</button>
+          <button type="button" data-tab="analytics">Analytics</button>
+          <button type="button" data-tab="knowledge">Knowledge</button>
+          <button type="button" data-tab="settings">Settings</button>
+        </nav>
+
+        <!-- Overview -->
+        <section class="detail-panel active" data-tab-panel="overview">
+          <section class="hero-panel workspace-hero">
+            <div>
+              <span class="section-kicker">Workspace overview</span>
+              <h2 data-detail-description>Loading...</h2>
+              <p data-detail-members-line></p>
+            </div>
+            <div class="hero-mini-stats" data-detail-overview-stats></div>
+          </section>
+
+          <section class="content-grid">
+            <div class="panel mission-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="section-kicker">Missions</span>
+                  <h2>Active mission snapshot</h2>
+                </div>
+              </div>
+              <div class="mission-list" data-detail-overview-missions></div>
+            </div>
+
+            <aside class="side-stack">
+              <section class="panel activity-panel">
+                <div class="panel-header compact">
+                  <div>
+                    <span class="section-kicker">Activity</span>
+                    <h2>Recent events</h2>
+                  </div>
+                </div>
+                <div class="activity-list" data-detail-overview-activity></div>
+              </section>
+            </aside>
+          </section>
+        </section>
+
+        <!-- AI Employees -->
+        <section class="detail-panel" data-tab-panel="employees">
+          <section class="toolbar-row">
+            <p class="result-count" data-detail-agent-count>0 AI employees</p>
+            <button class="button button-primary" type="button" data-create-agent>Hire AI employee</button>
+          </section>
+          <section class="agent-grid" data-detail-agent-grid></section>
+        </section>
+
+        <!-- Missions -->
+        <section class="detail-panel" data-tab-panel="missions">
+          <section class="toolbar-row">
+            <p class="result-count" data-detail-mission-count>0 missions</p>
+            <button class="button button-primary" type="button" data-create-mission>Assign mission</button>
+          </section>
+          <section class="mission-board" data-detail-mission-board></section>
+        </section>
+
+        <!-- Activity Timeline -->
+        <section class="detail-panel" data-tab-panel="activity">
+          <div class="panel activity-panel">
+            <div class="panel-header compact">
+              <div>
+                <span class="section-kicker">Timeline</span>
+                <h2>Full workspace activity</h2>
+              </div>
+            </div>
+            <div class="activity-list" data-detail-activity-list></div>
+          </div>
+        </section>
+
+        <!-- Analytics -->
+        <section class="detail-panel" data-tab-panel="analytics">
+          <section class="stats-grid" aria-label="Workspace statistics">
+            <article class="stat-card">
+              <span>Completion rate</span>
+              <strong data-detail-analytics-completion>0%</strong>
+            </article>
+            <article class="stat-card">
+              <span>Avg workload</span>
+              <strong data-detail-analytics-workload>0%</strong>
+            </article>
+            <article class="stat-card">
+              <span>Avg success rate</span>
+              <strong data-detail-analytics-success>0%</strong>
+            </article>
+            <article class="stat-card">
+              <span>Total missions</span>
+              <strong data-detail-analytics-total>0</strong>
+            </article>
+          </section>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="section-kicker">Distribution</span>
+                <h2>Mission status breakdown</h2>
+              </div>
+            </div>
+            <div class="status-bars" data-detail-status-distribution></div>
+          </div>
+        </section>
+
+        <!-- Knowledge -->
+        <section class="detail-panel" data-tab-panel="knowledge">
+          <section class="toolbar-row">
+            <div>
+              <span class="section-kicker">Knowledge base</span>
+              <h2>Notes, playbooks, and reference material for this workspace</h2>
+            </div>
+          </section>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="section-kicker">New entry</span>
+                <h2>Add a knowledge base note</h2>
+              </div>
+            </div>
+            <form class="mission-form" data-detail-knowledge-form>
+              <label>
+                Title
+                <input type="text" name="title" placeholder="Client onboarding checklist" required>
+              </label>
+              <label>
+                Content
+                <textarea name="content" rows="4" placeholder="Write the note, SOP, or reference material here." required></textarea>
+              </label>
+              <div class="modal-actions">
+                <button class="button button-primary" type="submit">Add to knowledge base</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="section-kicker">Entries</span>
+                <h2>Saved notes</h2>
+              </div>
+              <p class="result-count" data-detail-knowledge-count>0 entries</p>
+            </div>
+            <div class="knowledge-list" data-detail-knowledge-list></div>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="detail-panel" data-tab-panel="settings">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="section-kicker">Workspace settings</span>
+                <h2>Manage this workspace</h2>
+              </div>
+            </div>
+            <form class="detail-settings-form" data-detail-settings-form>
+              <label>
+                Workspace name
+                <input type="text" name="name" required>
+              </label>
+              <label>
+                Logo mark
+                <input type="text" name="logo" maxlength="2">
+              </label>
+              <label>
+                Description
+                <textarea name="description" rows="3" required></textarea>
+              </label>
+              <label>
+                Members
+                <input type="text" name="members" placeholder="Ayesha Founder, Jordan Lee">
+              </label>
+              <label>
+                Status
+                <select name="status" required>
+                  <option value="active">Active</option>
+                  <option value="paused">Paused</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </label>
+              <label>
+                Accent color
+                <select name="color" required>
+                  <option value="cyan">Cyan</option>
+                  <option value="purple">Purple</option>
+                  <option value="green">Green</option>
+                  <option value="blue">Blue</option>
+                  <option value="yellow">Yellow</option>
+                </select>
+              </label>
+              <div class="modal-actions">
+                <button class="button button-primary" type="submit">Save changes</button>
+              </div>
+            </form>
+
+            <div class="detail-danger-zone">
+              <h3>Danger zone</h3>
+              <p>Deleting this workspace also removes its AI employees and missions. This cannot be undone.</p>
+              <button class="button button-secondary" type="button" data-delete-workspace>Delete this workspace</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <div id="page-overlays">
+  <div class="modal" data-modal="agent" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="agent"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="agentModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">AI employee builder</span>
+          <h2 id="agentModalTitle">Hire AI employee</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="agent" aria-label="Close modal">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+      <form class="mission-form" data-detail-agent-form>
+        <input type="hidden" name="id" value="">
+        <label>
+          Agent name
+          <input type="text" name="name" placeholder="Atlas" required>
+        </label>
+        <label>
+          Role
+          <input type="text" name="role" placeholder="Strategy Analyst" required>
+        </label>
+        <label>
+          Department
+          <input type="text" name="department" placeholder="Strategy" required>
+        </label>
+        <label>
+          Skills
+          <input type="text" name="skills" placeholder="Research, Positioning, Forecasting" required>
+        </label>
+        <div class="form-grid-two">
+          <label>
+            Availability
+            <select name="availability" required>
+              <option value="full_time">Full-time</option>
+              <option value="part_time">Part-time</option>
+              <option value="on_call">On-call</option>
+            </select>
+          </label>
+          <label>
+            Experience level
+            <select name="experience" required>
+              <option value="junior">Junior</option>
+              <option value="mid">Mid-level</option>
+              <option value="senior">Senior</option>
+              <option value="expert">Expert</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Description
+          <textarea name="description" rows="3" placeholder="What this AI employee is responsible for."></textarea>
+        </label>
+        <label>
+          Status
+          <select name="status" required>
+            <option value="active">Active</option>
+            <option value="working">Working</option>
+            <option value="idle">Idle</option>
+            <option value="offline">Offline</option>
+          </select>
+        </label>
+        <label>
+          Avatar tone
+          <select name="avatarTone" required>
+            <option value="blue">Blue</option>
+            <option value="cyan">Cyan</option>
+            <option value="green">Green</option>
+            <option value="purple">Purple</option>
+            <option value="yellow">Yellow</option>
+          </select>
+        </label>
+        <div class="form-grid-two">
+          <label>
+            Workload %
+            <input type="number" name="workload" min="0" max="100" value="45">
+          </label>
+          <label>
+            Success rate %
+            <input type="number" name="successRate" min="0" max="100" value="88">
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-modal="agent">Cancel</button>
+          <button class="button button-primary" type="submit">Save AI employee</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal" data-modal="mission" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="mission"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="missionModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">Mission builder</span>
+          <h2 id="missionModalTitle">Assign mission</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="mission" aria-label="Close modal">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+      <form class="mission-form" data-detail-mission-form>
+        <input type="hidden" name="id" value="">
+        <label>
+          Mission title
+          <input type="text" name="title" placeholder="Launch partner research sprint" required>
+        </label>
+        <label>
+          Assigned agent
+          <select name="agentId" data-detail-agent-select required></select>
+        </label>
+        <div class="form-grid-two">
+          <label>
+            Priority
+            <select name="priority" required>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select name="status" required>
+              <option value="planned">Planned</option>
+              <option value="in_progress">In progress</option>
+              <option value="blocked">Blocked</option>
+              <option value="complete">Complete</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Deadline
+          <input type="date" name="dueDate" required>
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="4" placeholder="Define the outcome, scope, and handoff expectations." required></textarea>
+        </label>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-modal="mission">Cancel</button>
+          <button class="button button-primary" type="submit">Save mission</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/workspace-detail.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

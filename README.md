@@ -1,10 +1,12 @@
 # Future Tech Bootcamp - Student Projects Showcase 🚀
 
-Welcome to the official repository for **Future Tech Bootcamp** student projects. This repository contains projects developed by students during the bootcamp.
+Welcome to the official repository for **Future Tech Bootcamp** student projects. This repository contains projects developed by students during the bootcamp and is regularly updated with new student work.
 
 ---
 
 ## 📁 Included Student Projects
+
+This showcase now includes 14 student projects.
 
 | # | Student Name | Project Name | Directory |
 |---|--------------|--------------|-----------|
@@ -13,14 +15,15 @@ Welcome to the official repository for **Future Tech Bootcamp** student projects
 | 3 | **Abdullah Imran** | Eventify | `Abdullah Imran_Eventify` |
 | 4 | **Aina Zahid** | Nova Thread Clothing Brand | `Aina Zahid_Clothing Brand_FTB` |
 | 5 | **Amina Choudhary** | Petal Pop Brand Identity | `AminaChoudhary_PetalPopBrandIdentity_FTB` |
-| 6 | **Azka Khadim** | Origin Solution Web | `Azka Khadim_origin-solution-web` |
-| 7 | **Haleema Iqbal** | Interactive Coding Quiz | `Haleema Iqbal_Interactive Coding Quiz` |
-| 8 | **Hayyan Ali** | Expense Tracker Pro | `Hayyan Ali_Expense-Tracker-Pro` |
-| 9 | **Maaz Siddiqui** | Glowra | `MaazSiddiqui_Glowra_FTB` |
-| 10 | **Muhammad Ali Hassan** | Aura Scents | `Muhammad Ali Hassan-aurascents-main` |
-| 11 | **Muhammad Hashir Raza** | Visual Assets | `Muhammad Hashir Raza_Visual-Assets` |
-| 12 | **Muhammad Soban** | MS Solution AI | `Muhammad Soban_MS-Solution-AI_FTB` |
-| 13 | **Nida Akram** | Veraco | `Nida Akram_veraco` |
+| 6 | **Ayesha Ishfaq** | AgentHQ | `Ayesha Ishfaq_AgentHQ` |
+| 7 | **Azka Khadim** | Origin Solution Web | `Azka Khadim_origin-solution-web` |
+| 8 | **Haleema Iqbal** | Interactive Coding Quiz | `Haleema Iqbal_Interactive Coding Quiz` |
+| 9 | **Hayyan Ali** | Expense Tracker Pro | `Hayyan Ali_Expense-Tracker-Pro` |
+| 10 | **Maaz Siddiqui** | Glowra | `MaazSiddiqui_Glowra_FTB` |
+| 11 | **Muhammad Ali Hassan** | Aura Scents | `Muhammad Ali Hassan-aurascents-main` |
+| 12 | **Muhammad Hashir Raza** | Visual Assets | `Muhammad Hashir Raza_Visual-Assets` |
+| 13 | **Muhammad Soban** | MS Solution AI | `Muhammad Soban_MS-Solution-AI_FTB` |
+| 14 | **Nida Akram** | Veraco | `Nida Akram_veraco` |
 
 ---
 

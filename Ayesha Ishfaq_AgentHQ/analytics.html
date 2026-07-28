@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="AgentHQ AI analytics for workspaces, agents, missions, hours saved, and performance trends.">
+  <title>Analytics | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/analytics.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="AgentHQ AI landing page">
+          <span class="brand-mark">A</span>
+          <span>
+            <strong>AgentHQ AI</strong>
+            <small>Command Center</small>
+          </span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-sidebar aria-label="Close sidebar">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Application navigation">
+        <a href="dashboard.html" data-nav-link><span class="nav-icon">D</span>Dashboard</a>
+        <a href="workspace.html" data-nav-link><span class="nav-icon">W</span>Workspaces</a>
+        <a href="agent.html" data-nav-link><span class="nav-icon">A</span>Agents</a>
+        <a href="mission.html" data-nav-link><span class="nav-icon">M</span>Missions</a>
+        <a href="templates.html" data-nav-link><span class="nav-icon">T</span>Templates</a>
+        <a href="analytics.html" data-nav-link><span class="nav-icon">R</span>Analytics</a>
+        <a href="notifications.html" data-nav-link><span class="nav-icon">N</span>Notifications<span class="nav-badge" data-notif-badge hidden>0</span></a>
+        <a href="knowledge.html" data-nav-link><span class="nav-icon">K</span>Knowledge</a>
+        <a href="marketplace.html" data-nav-link><span class="nav-icon">P</span>Marketplace</a>
+        <a href="settings.html" data-nav-link><span class="nav-icon">S</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="session-chip">
+          <span class="session-avatar" data-session-chip-initials>A</span>
+          <span>
+            <strong data-session-chip-name>Operator</strong>
+            <small data-session-chip-email></small>
+          </span>
+        </div>
+        <div class="org-badge">
+          <span data-org-name>My Organization</span>
+          <small><span data-org-role>Owner</span> &middot; <span data-org-plan>Pro</span> Plan</small>
+        </div>
+        <span class="card-kicker">Insights</span>
+        <strong>Live analytics</strong>
+        <p>Counters and charts update from LocalStorage state.</p>
+        <button class="button button-soft" type="button" data-logout>Log out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+
+    <main class="main">
+      <div id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-sidebar-trigger" type="button" data-open-sidebar aria-label="Open sidebar">
+            <span aria-hidden="true">=</span>
+          </button>
+          <a class="back-to-website" href="index.html">&larr; <span>Back to Website</span></a>
+          <div>
+            <p class="page-eyebrow">Performance intelligence</p>
+            <h1>Analytics</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="icon-button notif-bell" href="notifications.html" data-nav-link data-notif-bell aria-label="Notifications">
+            <span aria-hidden="true">&#128276;</span>
+            <span class="notif-badge" data-notif-badge hidden>0</span>
+          </a>
+          <button class="icon-button" type="button" data-toggle-theme aria-label="Toggle theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <button class="button button-secondary" type="button" data-refresh-analytics>Refresh</button>
+        </div>
+      </header>
+
+      <section class="hero-panel analytics-hero">
+        <div>
+          <span class="section-kicker">Operating scoreboard</span>
+          <h2>Measure workspaces, agents, missions, and hours saved in one view.</h2>
+          <p>Analytics are derived automatically from your LocalStorage workforce state as missions progress and agents execute.</p>
+        </div>
+      </section>
+
+      <section class="stats-grid analytics-stats" aria-label="Analytics statistics">
+        <article class="stat-card">
+          <span>Total workspaces</span>
+          <strong data-counter="workspaces">0</strong>
+          <small>across the organization</small>
+        </article>
+        <article class="stat-card">
+          <span>Total agents</span>
+          <strong data-counter="agents">0</strong>
+          <small>AI employees online</small>
+        </article>
+        <article class="stat-card">
+          <span>Completed missions</span>
+          <strong data-counter="completed">0</strong>
+          <small>closed successfully</small>
+        </article>
+        <article class="stat-card">
+          <span>Active missions</span>
+          <strong data-counter="active">0</strong>
+          <small>still in motion</small>
+        </article>
+        <article class="stat-card hours-card">
+          <span>Hours saved</span>
+          <strong data-counter="hours">0</strong>
+          <small>estimated coordination leverage</small>
+        </article>
+      </section>
+
+      <section class="dashboard-grid analytics-grid">
+        <div class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-kicker">Charts</span>
+              <h2>Mission velocity</h2>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Chart range">
+              <button class="active" type="button" data-chart-range="week">Week</button>
+              <button type="button" data-chart-range="month">Month</button>
+              <button type="button" data-chart-range="quarter">Quarter</button>
+            </div>
+          </div>
+          <div class="bar-chart" data-bar-chart aria-label="Mission velocity chart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-kicker">Performance</span>
+              <h2>Health cards</h2>
+            </div>
+          </div>
+          <div class="performance-cards" data-performance-cards></div>
+        </div>
+      </section>
+
+      <section class="content-grid analytics-content">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-kicker">Distribution</span>
+              <h2>Mission status mix</h2>
+            </div>
+          </div>
+          <div class="status-bars" data-status-bars></div>
+        </div>
+
+        <aside class="panel activity-panel">
+          <div class="panel-header compact">
+            <div>
+              <span class="section-kicker">Activity</span>
+              <h2>Recent activity</h2>
+            </div>
+          </div>
+          <div class="activity-list" data-activity-list></div>
+        </aside>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <div id="page-overlays"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

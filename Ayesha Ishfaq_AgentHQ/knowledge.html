@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="AgentHQ AI Knowledge Base — centralize playbooks, SOPs, and agent memory.">
+  <title>Knowledge Base | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/agent.css">
+  <link rel="stylesheet" href="css/templates.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="AgentHQ AI landing page">
+          <span class="brand-mark">A</span>
+          <span><strong>AgentHQ AI</strong><small>Command Center</small></span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-sidebar aria-label="Close sidebar"><span aria-hidden="true">x</span></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Application navigation">
+        <a href="dashboard.html" data-nav-link><span class="nav-icon">D</span>Dashboard</a>
+        <a href="workspace.html" data-nav-link><span class="nav-icon">W</span>Workspaces</a>
+        <a href="agent.html" data-nav-link><span class="nav-icon">A</span>Agents</a>
+        <a href="mission.html" data-nav-link><span class="nav-icon">M</span>Missions</a>
+        <a href="templates.html" data-nav-link><span class="nav-icon">T</span>Templates</a>
+        <a href="analytics.html" data-nav-link><span class="nav-icon">R</span>Analytics</a>
+        <a href="notifications.html" data-nav-link><span class="nav-icon">N</span>Notifications<span class="nav-badge" data-notif-badge hidden>0</span></a>
+        <a href="knowledge.html" data-nav-link><span class="nav-icon">K</span>Knowledge</a>
+        <a href="marketplace.html" data-nav-link><span class="nav-icon">P</span>Marketplace</a>
+        <a href="settings.html" data-nav-link><span class="nav-icon">S</span>Settings</a>
+      </nav>
+      <div class="sidebar-card">
+        <div class="session-chip">
+          <span class="session-avatar" data-session-chip-initials>A</span>
+          <span>
+            <strong data-session-chip-name>Operator</strong>
+            <small data-session-chip-email></small>
+          </span>
+        </div>
+        <div class="org-badge">
+          <span data-org-name>My Organization</span>
+          <small><span data-org-role>Owner</span> &middot; <span data-org-plan>Pro</span> Plan</small>
+        </div>
+        <span class="card-kicker">Knowledge</span>
+        <strong>Knowledge Base</strong>
+        <p>Playbooks, SOPs, and agent memory in one layer.</p>
+        <button class="button button-soft" type="button" data-logout>Log out</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+    <main class="main">
+      <div id="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button mobile-sidebar-trigger" type="button" data-open-sidebar aria-label="Open sidebar"><span aria-hidden="true">=</span></button>
+            <a class="back-to-website" href="index.html">&larr; <span>Back to Website</span></a>
+            <div>
+              <p class="page-eyebrow">Organizational memory</p>
+              <h1>Knowledge Base</h1>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box" for="knowledgeSearch">
+              <span aria-hidden="true">⌕</span>
+              <input id="knowledgeSearch" type="search" placeholder="Search documents, tags, content" data-search>
+            </label>
+            <a class="icon-button notif-bell" href="notifications.html" data-nav-link data-notif-bell aria-label="Notifications">
+              <span aria-hidden="true">&#128276;</span>
+              <span class="notif-badge" data-notif-badge hidden>0</span>
+            </a>
+            <button class="icon-button" type="button" data-toggle-theme aria-label="Toggle theme"><span aria-hidden="true">◐</span></button>
+            <button class="button button-primary" type="button" data-create-doc>New document</button>
+          </div>
+        </header>
+
+        <section class="hero-panel agent-hero">
+          <div>
+            <span class="section-kicker">Operating library</span>
+            <h2>Centralize playbooks, SOPs, and agent memory.</h2>
+            <p>Write and organize the documentation your AI employees and teammates rely on — searchable, categorized, and always up to date.</p>
+          </div>
+          <div class="hero-mini-stats" data-knowledge-summary></div>
+        </section>
+
+        <section class="toolbar-row">
+          <div class="filter-row" aria-label="Document filters">
+            <button class="active" type="button" data-filter="all">All</button>
+            <button type="button" data-filter="playbook">Playbooks</button>
+            <button type="button" data-filter="sop">SOPs</button>
+            <button type="button" data-filter="onboarding">Onboarding</button>
+            <button type="button" data-filter="mission_notes">Mission notes</button>
+            <button type="button" data-filter="general">General</button>
+          </div>
+          <p class="result-count" data-result-count>0 documents</p>
+        </section>
+
+        <section class="template-grid" data-knowledge-grid></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <div id="page-overlays">
+    <div class="modal" data-modal aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="knowledgeModalTitle">
+        <div class="modal-header">
+          <div>
+            <span class="section-kicker">Knowledge Base</span>
+            <h2 id="knowledgeModalTitle">New document</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal aria-label="Close modal">
+            <span aria-hidden="true">x</span>
+          </button>
+        </div>
+        <form class="mission-form" data-doc-form>
+          <input type="hidden" name="id" value="">
+          <label>
+            Title
+            <input type="text" name="title" placeholder="Customer escalation SOP" required>
+          </label>
+          <label>
+            Category
+            <select name="category" required>
+              <option value="general">General</option>
+              <option value="playbook">Playbook</option>
+              <option value="sop">SOP</option>
+              <option value="onboarding">Onboarding</option>
+              <option value="mission_notes">Mission notes</option>
+            </select>
+          </label>
+          <label>
+            Tags
+            <input type="text" name="tags" placeholder="support, escalation, tier-2">
+          </label>
+          <label>
+            Content
+            <textarea name="content" rows="8" placeholder="Write in plain text or Markdown..."></textarea>
+          </label>
+          <div class="modal-actions">
+            <button class="button button-secondary" type="button" data-close-modal>Cancel</button>
+            <button class="button button-primary" type="submit">Save document</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/knowledge.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

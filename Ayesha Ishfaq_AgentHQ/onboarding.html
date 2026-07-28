@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Set up your AgentHQ AI organization and optionally start from an industry template.">
+  <title>Set up your organization | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/templates.css">
+  <style>
+    .onboarding-shell {
+      display: grid;
+      place-items: start center;
+      min-height: 100vh;
+      padding: 48px 16px;
+    }
+
+    .onboarding-card {
+      width: min(880px, 100%);
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(34, 211, 238, 0.08)),
+        var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .onboarding-steps {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .onboarding-steps span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .onboarding-steps span.active {
+      color: var(--cyan);
+    }
+
+    .onboarding-steps b {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 0.72rem;
+    }
+
+    .onboarding-steps span.active b {
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #fff;
+    }
+
+    .onboarding-step {
+      display: none;
+    }
+
+    .onboarding-step.active {
+      display: block;
+    }
+
+    .onboarding-card h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      line-height: 1.1;
+    }
+
+    .onboarding-card > .onboarding-step > p {
+      margin: 0 0 24px;
+      color: var(--text-soft);
+      line-height: 1.6;
+      max-width: 640px;
+    }
+
+    .onboarding-form {
+      display: grid;
+      gap: 14px;
+      max-width: 520px;
+    }
+
+    .onboarding-form label {
+      display: grid;
+      gap: 8px;
+      color: var(--text-soft);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .onboarding-form input,
+    .onboarding-form select {
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: 0;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .onboarding-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .skip-link {
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="onboarding-shell">
+    <section class="onboarding-card reveal is-visible">
+      <a class="brand" href="index.html" aria-label="AgentHQ AI home">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">AgentHQ AI</span>
+      </a>
+
+      <div class="onboarding-steps">
+        <span class="active" data-onboarding-step-indicator="organization"><b>1</b> Organization</span>
+        <span data-onboarding-step-indicator="template"><b>2</b> Industry template</span>
+      </div>
+
+      <!-- Step 1: Create Organization -->
+      <div class="onboarding-step active" data-onboarding-step="organization">
+        <h1>Create your organization</h1>
+        <p>This becomes the name shown across AgentHQ AI. You can change it later in Settings.</p>
+
+        <form class="onboarding-form" data-organization-form novalidate>
+          <label>
+            Organization name
+            <input type="text" name="name" placeholder="Nova Systems" required>
+          </label>
+          <label>
+            Industry
+            <select name="industry">
+              <option value="">Select an industry (optional)</option>
+              <option value="Marketing">Marketing &amp; Agency</option>
+              <option value="Software">Software &amp; Technology</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Hospitality">Hospitality &amp; Restaurants</option>
+              <option value="Retail">Retail &amp; E-commerce</option>
+              <option value="Fashion">Fashion &amp; Retail Brands</option>
+              <option value="Education">Education</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            Team size
+            <select name="size">
+              <option value="">Select team size (optional)</option>
+              <option value="Just me">Just me</option>
+              <option value="2-10">2-10</option>
+              <option value="11-50">11-50</option>
+              <option value="51-200">51-200</option>
+              <option value="200+">200+</option>
+            </select>
+          </label>
+          <div class="onboarding-actions">
+            <span></span>
+            <button class="button button-primary button-large" type="submit">Continue</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 2: Choose Industry Template -->
+      <div class="onboarding-step" data-onboarding-step="template">
+        <h1>Choose an industry template</h1>
+        <p>Deploy a ready-made workspace with AI employees and starter missions for your industry — or skip and build everything yourself.</p>
+
+        <section class="template-grid" data-onboarding-template-grid></section>
+
+        <div class="onboarding-actions">
+          <a class="skip-link" href="dashboard.html" data-skip-onboarding>Skip for now, I'll set up manually &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/template-data.js"></script>
+  <script src="js/onboarding.js"></script>
+</body>
+</html>

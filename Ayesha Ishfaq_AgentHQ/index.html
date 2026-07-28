@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="AgentHQ AI is an AI workforce management platform for creating workspaces, assigning missions, and coordinating specialized AI agents.">
+  <title>AgentHQ AI | Build Your AI Workforce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="AgentHQ AI home">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">AgentHQ AI</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#platform">Platform</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#security">Security</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+          <span class="theme-toggle-track">
+            <span class="theme-toggle-thumb"></span>
+          </span>
+        </button>
+
+        <div class="header-actions-guest" data-guest-actions>
+          <a class="button button-ghost" href="login.html">Login</a>
+          <a class="button button-primary" href="signup.html">Get Started</a>
+        </div>
+
+        <div class="header-actions-auth" data-auth-actions hidden>
+          <a class="icon-button notif-bell" href="notifications.html" aria-label="Notifications">
+            <span aria-hidden="true">&#128276;</span>
+            <span class="notif-badge" data-notif-badge hidden>0</span>
+          </a>
+          <a class="button button-ghost" href="settings.html" data-landing-profile-link>Profile</a>
+          <a class="button button-ghost" href="dashboard.html">Dashboard</a>
+          <button class="button button-ghost" type="button" data-landing-logout>Logout</button>
+        </div>
+      </div>
+
+      <button class="mobile-menu-button" type="button" data-menu-button aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <div class="mobile-menu" data-mobile-menu>
+      <nav aria-label="Mobile navigation">
+        <a href="#platform">Platform</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#security">Security</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <div data-guest-actions>
+          <a href="login.html">Login</a>
+          <a href="signup.html">Get Started</a>
+        </div>
+        <div data-auth-actions hidden>
+          <a href="notifications.html">Notifications</a>
+          <a href="settings.html" data-landing-profile-link>Profile</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="#" data-landing-logout>Logout</a>
+        </div>
+      </nav>
+    </div>
+
+    <main id="top">
+      <section class="hero section-pad">
+        <div class="hero-ambient" aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <div class="eyebrow">
+              <span class="pulse-dot"></span>
+              AI Workforce Management Platform
+            </div>
+            <h1>Build Your AI Workforce.</h1>
+            <p class="hero-lede">
+              Create specialized AI agents, group them into workspaces, assign missions, and watch execution unfold through a premium command center built for modern teams.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary button-large" href="#demo">Explore the product</a>
+              <a class="button button-secondary button-large" href="#platform">See how it works</a>
+            </div>
+            <div class="hero-proof">
+              <div>
+                <strong>42%</strong>
+                <span>faster mission cycles</span>
+              </div>
+              <div>
+                <strong>18</strong>
+                <span>agent roles simulated</span>
+              </div>
+              <div>
+                <strong>24/7</strong>
+                <span>workspace visibility</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-product reveal delay-1" aria-label="AgentHQ AI product preview">
+            <div class="product-window">
+              <div class="window-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span>AgentHQ Command</span>
+                <button class="mini-button" type="button" data-randomize-demo>Refresh</button>
+              </div>
+              <div class="command-layout">
+                <aside class="command-sidebar">
+                  <div class="sidebar-item active">
+                    <span></span>
+                    Workspaces
+                  </div>
+                  <div class="sidebar-item">
+                    <span></span>
+                    Agents
+                  </div>
+                  <div class="sidebar-item">
+                    <span></span>
+                    Missions
+                  </div>
+                </aside>
+                <div class="command-main">
+                  <div class="mission-panel">
+                    <div class="panel-top">
+                      <div>
+                        <p class="micro-label">Active mission</p>
+                        <h2 data-demo-mission>Launch Enterprise Pipeline</h2>
+                      </div>
+                      <span class="status-pill">In progress</span>
+                    </div>
+                    <div class="progress-block">
+                      <div class="progress-label">
+                        <span>Mission progress</span>
+                        <strong data-demo-progress-label>68%</strong>
+                      </div>
+                      <div class="progress-track">
+                        <span data-demo-progress-bar style="width: 68%"></span>
+                      </div>
+                    </div>
+                    <div class="agent-row">
+                      <div class="agent-chip">
+                        <span class="avatar avatar-blue">A</span>
+                        <div>
+                          <strong>Atlas</strong>
+                          <small>Strategy</small>
+                        </div>
+                      </div>
+                      <div class="agent-chip">
+                        <span class="avatar avatar-cyan">V</span>
+                        <div>
+                          <strong>Vega</strong>
+                          <small>Research</small>
+                        </div>
+                      </div>
+                      <div class="agent-chip">
+                        <span class="avatar avatar-green">N</span>
+                        <div>
+                          <strong>Nova</strong>
+                          <small>Ops</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="signal-grid">
+                    <div class="signal-card">
+                      <span>Workspaces</span>
+                      <strong data-demo-workspaces>6</strong>
+                    </div>
+                    <div class="signal-card">
+                      <span>Agents online</span>
+                      <strong data-demo-agents>24</strong>
+                    </div>
+                    <div class="signal-card">
+                      <span>Tasks synced</span>
+                      <strong data-demo-tasks>143</strong>
+                    </div>
+                  </div>
+                  <div class="activity-feed">
+                    <div class="activity-item">
+                      <span class="activity-dot"></span>
+                      <p><strong>Atlas</strong> completed market segmentation.</p>
+                    </div>
+                    <div class="activity-item">
+                      <span class="activity-dot"></span>
+                      <p><strong>Vega</strong> found 12 high-fit accounts.</p>
+                    </div>
+                    <div class="activity-item">
+                      <span class="activity-dot"></span>
+                      <p><strong>Nova</strong> updated the execution timeline.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="logo-strip reveal" aria-label="Use cases">
+        <span>Growth</span>
+        <span>Operations</span>
+        <span>Support</span>
+        <span>Finance</span>
+        <span>Research</span>
+        <span>Product</span>
+      </section>
+
+      <section class="section-pad" id="platform">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Platform</span>
+          <h2>An operating layer for every AI agent on your team.</h2>
+          <p>AgentHQ AI organizes simulated work exactly how teams already think: workspaces, roles, missions, timelines, and measurable outcomes.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">W</div>
+            <h3>Workspace command centers</h3>
+            <p>Separate departments, clients, or strategic initiatives into focused AI workspaces with their own agents and mission boards.</p>
+          </article>
+          <article class="feature-card reveal delay-1">
+            <div class="feature-icon">A</div>
+            <h3>Specialized agent roles</h3>
+            <p>Model analysts, operators, planners, researchers, and coordinators with individual skills, workload, status, and performance.</p>
+          </article>
+          <article class="feature-card reveal delay-2">
+            <div class="feature-icon">M</div>
+            <h3>Mission orchestration</h3>
+            <p>Assign complex objectives, visualize progress, coordinate multi-agent handoffs, and keep leadership aligned.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workflow-section section-pad" id="workflows">
+        <div class="workflow-copy reveal">
+          <span class="section-kicker">Workflows</span>
+          <h2>From idea to execution without losing the thread.</h2>
+          <p>Use AgentHQ AI as a polished frontend MVP to demonstrate how an AI workforce platform would feel once connected to real models, tools, and business systems.</p>
+          <div class="workflow-tabs" role="tablist" aria-label="Workflow examples">
+            <button class="tab-button active" type="button" role="tab" aria-selected="true" data-tab="growth">Growth</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="ops">Ops</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="support">Support</button>
+          </div>
+        </div>
+        <div class="workflow-board reveal delay-1">
+          <div class="workflow-card active" data-tab-panel="growth">
+            <span class="board-label">Growth workspace</span>
+            <h3>Launch an acquisition campaign</h3>
+            <ul>
+              <li>Research agent maps target segments.</li>
+              <li>Strategy agent defines campaign angles.</li>
+              <li>Ops agent coordinates assets and deadlines.</li>
+            </ul>
+          </div>
+          <div class="workflow-card" data-tab-panel="ops">
+            <span class="board-label">Operations workspace</span>
+            <h3>Reduce onboarding friction</h3>
+            <ul>
+              <li>Process agent identifies repeated blockers.</li>
+              <li>Documentation agent drafts updated SOPs.</li>
+              <li>Coordinator agent tracks rollout progress.</li>
+            </ul>
+          </div>
+          <div class="workflow-card" data-tab-panel="support">
+            <span class="board-label">Support workspace</span>
+            <h3>Improve customer response quality</h3>
+            <ul>
+              <li>QA agent reviews ticket patterns.</li>
+              <li>Knowledge agent suggests help center updates.</li>
+              <li>Insights agent reports sentiment trends.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad demo-section" id="demo">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Interactive demo</span>
+          <h2>Simulate your first AI workforce.</h2>
+          <p>Adjust the inputs below. Your demo estimate is saved locally in this browser.</p>
+        </div>
+        <div class="demo-calculator reveal">
+          <div class="calculator-controls">
+            <label>
+              <span>Workspaces</span>
+              <input type="range" min="1" max="12" value="4" data-calc-workspaces>
+            </label>
+            <label>
+              <span>Agents per workspace</span>
+              <input type="range" min="2" max="20" value="8" data-calc-agents>
+            </label>
+            <label>
+              <span>Missions per month</span>
+              <input type="range" min="5" max="200" value="64" data-calc-missions>
+            </label>
+          </div>
+          <div class="calculator-results">
+            <div>
+              <span>Workspaces</span>
+              <strong data-result-workspaces>4</strong>
+            </div>
+            <div>
+              <span>Total agents</span>
+              <strong data-result-agents>32</strong>
+            </div>
+            <div>
+              <span>Monthly missions</span>
+              <strong data-result-missions>64</strong>
+            </div>
+            <div>
+              <span>Estimated hours coordinated</span>
+              <strong data-result-hours>768</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad security-section" id="security">
+        <div class="security-panel reveal">
+          <div>
+            <span class="section-kicker">Trust model</span>
+            <h2>Designed like serious business software from day one.</h2>
+            <p>For the MVP, all data is simulated and stored in LocalStorage. The interface is structured for a future backend with accounts, permissions, audit trails, and integrations.</p>
+          </div>
+          <div class="security-list">
+            <div>
+              <span>01</span>
+              <strong>Local demo persistence</strong>
+              <p>Browser-based data storage keeps the prototype fast and GitHub Pages friendly.</p>
+            </div>
+            <div>
+              <span>02</span>
+              <strong>Enterprise-ready information architecture</strong>
+              <p>Workspaces, agents, missions, notes, and activities are modeled as scalable product entities.</p>
+            </div>
+            <div>
+              <span>03</span>
+              <strong>Clear future upgrade path</strong>
+              <p>The frontend can later connect to authentication, APIs, billing, model providers, and customer systems.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad pricing-section" id="pricing">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Pricing</span>
+          <h2>Built to validate a real SaaS business.</h2>
+          <p>Landing-page pricing is intentionally simple for MVP testing, founder demos, and early customer conversations.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="pricing-card reveal">
+            <span class="plan-name">Starter</span>
+            <h3>$49<span>/mo</span></h3>
+            <p>For small teams exploring AI workforce operations.</p>
+            <ul>
+              <li>3 workspaces</li>
+              <li>15 AI agents</li>
+              <li>Mission dashboard</li>
+            </ul>
+            <a class="button button-secondary" href="signup.html">Choose Starter</a>
+          </article>
+          <article class="pricing-card pricing-card-featured reveal delay-1">
+            <span class="plan-name">Pro</span>
+            <h3>$149<span>/mo</span></h3>
+            <p>For operators managing multiple departments and client initiatives.</p>
+            <ul>
+              <li>Unlimited demo workspaces</li>
+              <li>Advanced mission views</li>
+              <li>Agent utilization analytics</li>
+            </ul>
+            <a class="button button-primary" href="signup.html">Choose Pro</a>
+          </article>
+          <article class="pricing-card reveal delay-2">
+            <span class="plan-name">Scale</span>
+            <h3>Custom</h3>
+            <p>For enterprise teams planning model integrations and governance.</p>
+            <ul>
+              <li>Custom workflows</li>
+              <li>Integration planning</li>
+              <li>Dedicated onboarding</li>
+            </ul>
+            <a class="button button-secondary" href="signup.html">Contact sales</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-pad" id="templates">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Industry templates</span>
+          <h2>Start from a workspace built for your industry.</h2>
+          <p>Deploy a ready-made workspace with AI employees and starter missions in one click, right after you sign up &mdash; or build everything yourself.</p>
+        </div>
+        <div class="feature-grid" data-landing-template-grid>
+          <article class="feature-card reveal">
+            <div class="feature-icon">M</div>
+            <h3>Marketing Agency</h3>
+            <p>Campaign strategy, content production, and client reporting agents.</p>
+          </article>
+          <article class="feature-card reveal delay-1">
+            <div class="feature-icon">S</div>
+            <h3>Software House</h3>
+            <p>Product, engineering, and QA agents for shipping software faster.</p>
+          </article>
+          <article class="feature-card reveal delay-2">
+            <div class="feature-icon">E</div>
+            <h3>E-commerce Store</h3>
+            <p>Catalog, merchandising, and fulfillment coordination agents.</p>
+          </article>
+        </div>
+        <p class="template-more-note reveal">Plus Hospital, Restaurant, Fashion Brand, SaaS Startup, and more &mdash; choose yours during setup.</p>
+      </section>
+
+      <section class="section-pad faq-section" id="faq">
+        <div class="section-heading reveal">
+          <span class="section-kicker">FAQ</span>
+          <h2>Common questions about AgentHQ AI.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Is my data really only stored in my browser?</summary>
+            <p>Yes. This MVP runs entirely on LocalStorage &mdash; no backend, no account server. Clearing your browser storage clears your workspace data.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I have to use a template?</summary>
+            <p>No. Templates are entirely optional during setup. Skip them and you'll start with a completely empty organization that you build yourself.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I create more than one organization?</summary>
+            <p>Yes, additional organizations can be created later from Settings once you're signed in.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens to notifications on a new account?</summary>
+            <p>Nothing &mdash; a brand-new account starts with zero notifications. They only appear after real actions like hiring an employee or completing a mission.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is AgentHQ AI free to try?</summary>
+            <p>Yes, creating an account and exploring the full product is free for this MVP experience.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#top" aria-label="AgentHQ AI home">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">AgentHQ AI</span>
+      </a>
+      <p>Build Your AI Workforce.</p>
+      <div class="footer-links">
+        <a href="#platform">Platform</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#security">Security</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

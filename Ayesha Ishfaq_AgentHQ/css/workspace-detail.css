@@ -1,0 +1,87 @@
+/* Workspace Detail page — supplementary styles.
+   Most shared structural rules (.detail-back, .detail-header, .detail-tabs,
+   .detail-panel, .detail-settings-form, .detail-danger-zone) live in
+   dashboard.css since they're shared shell-level layout primitives. */
+
+.knowledge-list {
+  display: grid;
+  gap: 12px;
+}
+
+.knowledge-item {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.knowledge-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.knowledge-item-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.knowledge-item-header button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--red);
+  padding: 6px 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.knowledge-item p {
+  margin: 8px 0;
+  color: var(--text-soft);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.knowledge-item small {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.detail-danger-zone p {
+  margin: 0 0 14px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.status-bars {
+  display: grid;
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .detail-tabs {
+    margin: 14px 0;
+  }
+
+  .detail-tabs button {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+
+  .detail-identity h1 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .detail-actions {
+    flex-wrap: wrap;
+  }
+
+  .detail-actions .button {
+    flex: 1 1 auto;
+  }
+}

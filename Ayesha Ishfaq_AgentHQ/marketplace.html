@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="AgentHQ AI Marketplace — install AI templates, prompt packs, and integrations.">
+  <title>Marketplace | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/agent.css">
+  <link rel="stylesheet" href="css/templates.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="AgentHQ AI landing page">
+          <span class="brand-mark">A</span>
+          <span><strong>AgentHQ AI</strong><small>Command Center</small></span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-sidebar aria-label="Close sidebar"><span aria-hidden="true">x</span></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Application navigation">
+        <a href="dashboard.html" data-nav-link><span class="nav-icon">D</span>Dashboard</a>
+        <a href="workspace.html" data-nav-link><span class="nav-icon">W</span>Workspaces</a>
+        <a href="agent.html" data-nav-link><span class="nav-icon">A</span>Agents</a>
+        <a href="mission.html" data-nav-link><span class="nav-icon">M</span>Missions</a>
+        <a href="templates.html" data-nav-link><span class="nav-icon">T</span>Templates</a>
+        <a href="analytics.html" data-nav-link><span class="nav-icon">R</span>Analytics</a>
+        <a href="notifications.html" data-nav-link><span class="nav-icon">N</span>Notifications<span class="nav-badge" data-notif-badge hidden>0</span></a>
+        <a href="knowledge.html" data-nav-link><span class="nav-icon">K</span>Knowledge</a>
+        <a href="marketplace.html" data-nav-link><span class="nav-icon">P</span>Marketplace</a>
+        <a href="settings.html" data-nav-link><span class="nav-icon">S</span>Settings</a>
+      </nav>
+      <div class="sidebar-card">
+        <div class="session-chip">
+          <span class="session-avatar" data-session-chip-initials>A</span>
+          <span>
+            <strong data-session-chip-name>Operator</strong>
+            <small data-session-chip-email></small>
+          </span>
+        </div>
+        <div class="org-badge">
+          <span data-org-name>My Organization</span>
+          <small><span data-org-role>Owner</span> &middot; <span data-org-plan>Pro</span> Plan</small>
+        </div>
+        <span class="card-kicker">Marketplace</span>
+        <strong>Templates &amp; integrations</strong>
+        <p>Extend your workspace with prebuilt kits.</p>
+        <button class="button button-soft" type="button" data-logout>Log out</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+    <main class="main">
+      <div id="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button mobile-sidebar-trigger" type="button" data-open-sidebar aria-label="Open sidebar"><span aria-hidden="true">=</span></button>
+            <a class="back-to-website" href="index.html">&larr; <span>Back to Website</span></a>
+            <div>
+              <p class="page-eyebrow">Extend your workspace</p>
+              <h1>Marketplace</h1>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box" for="marketplaceSearch">
+              <span aria-hidden="true">⌕</span>
+              <input id="marketplaceSearch" type="search" placeholder="Search templates, prompt packs, integrations" data-search>
+            </label>
+            <a class="icon-button notif-bell" href="notifications.html" data-nav-link data-notif-bell aria-label="Notifications">
+              <span aria-hidden="true">&#128276;</span>
+              <span class="notif-badge" data-notif-badge hidden>0</span>
+            </a>
+            <button class="icon-button" type="button" data-toggle-theme aria-label="Toggle theme"><span aria-hidden="true">◐</span></button>
+          </div>
+        </header>
+
+        <section class="hero-panel agent-hero">
+          <div>
+            <span class="section-kicker">Marketplace</span>
+            <h2>AI templates, prompt packs, and future integrations.</h2>
+            <p>Install ready-made kits to jump-start a workspace, or browse prompt packs your AI employees can put straight to work.</p>
+          </div>
+          <div class="hero-mini-stats" data-marketplace-summary></div>
+        </section>
+
+        <section class="toolbar-row">
+          <div class="filter-row" aria-label="Marketplace filters">
+            <button class="active" type="button" data-filter="all">All</button>
+            <button type="button" data-filter="template">AI Templates</button>
+            <button type="button" data-filter="prompt_pack">Prompt Packs</button>
+            <button type="button" data-filter="integration">Integrations</button>
+          </div>
+          <p class="result-count" data-result-count>0 listings</p>
+        </section>
+
+        <section class="template-grid" data-marketplace-grid></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <div id="page-overlays"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/marketplace-data.js"></script>
+  <script src="js/marketplace.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

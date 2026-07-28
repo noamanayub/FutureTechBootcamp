@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Page not found on AgentHQ AI.">
+  <title>404 | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .error-shell {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 32px 16px;
+      text-align: center;
+    }
+
+    .error-card {
+      width: min(640px, 100%);
+      padding: 42px 34px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(34, 211, 238, 0.08)),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .error-code {
+      display: inline-flex;
+      margin-bottom: 18px;
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .error-card h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.4rem, 8vw, 4.2rem);
+      line-height: 1;
+    }
+
+    .error-card p {
+      max-width: 460px;
+      margin: 0 auto 28px;
+      color: var(--text-soft);
+      line-height: 1.7;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-shell">
+    <section class="error-card">
+      <a class="brand" href="index.html" aria-label="AgentHQ AI home" style="justify-content: center; margin-bottom: 28px;">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">AgentHQ AI</span>
+      </a>
+      <div class="error-code">Error 404</div>
+      <h1>This mission path does not exist.</h1>
+      <p>The page you requested is outside the current operating map. Return to the landing page or jump back into the command center.</p>
+      <div class="error-actions">
+        <a class="button button-primary" href="index.html">Go home</a>
+        <a class="button button-secondary" href="dashboard.html">Open dashboard</a>
+        <a class="button button-ghost" href="login.html">Sign in</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

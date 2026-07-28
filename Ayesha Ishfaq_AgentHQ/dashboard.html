@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="AgentHQ AI dashboard for managing AI workspaces, agents, missions, statistics, and simulated collaboration progress.">
+  <title>Dashboard | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="AgentHQ AI landing page">
+          <span class="brand-mark">A</span>
+          <span>
+            <strong>AgentHQ AI</strong>
+            <small>Command Center</small>
+          </span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-sidebar aria-label="Close sidebar">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Application navigation">
+        <a class="active" href="dashboard.html" data-nav-link><span class="nav-icon">D</span>Dashboard</a>
+        <a href="workspace.html" data-nav-link><span class="nav-icon">W</span>Workspaces</a>
+        <a href="agent.html" data-nav-link><span class="nav-icon">A</span>Agents</a>
+        <a href="mission.html" data-nav-link><span class="nav-icon">M</span>Missions</a>
+        <a href="templates.html" data-nav-link><span class="nav-icon">T</span>Templates</a>
+        <a href="analytics.html" data-nav-link><span class="nav-icon">R</span>Analytics</a>
+        <a href="notifications.html" data-nav-link><span class="nav-icon">N</span>Notifications<span class="nav-badge" data-notif-badge hidden>0</span></a>
+        <a href="knowledge.html" data-nav-link><span class="nav-icon">K</span>Knowledge</a>
+        <a href="marketplace.html" data-nav-link><span class="nav-icon">P</span>Marketplace</a>
+        <a href="settings.html" data-nav-link><span class="nav-icon">S</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="session-chip">
+          <span class="session-avatar" data-session-chip-initials>A</span>
+          <span>
+            <strong data-session-chip-name>Operator</strong>
+            <small data-session-chip-email></small>
+          </span>
+        </div>
+        <div class="org-badge">
+          <span data-org-name>My Organization</span>
+          <small><span data-org-role>Owner</span> &middot; <span data-org-plan>Pro</span> Plan</small>
+        </div>
+        <span class="card-kicker">Current plan</span>
+        <strong>Pro Workspace</strong>
+        <p>Demo state is persisted locally in this browser.</p>
+        <button class="button button-soft" type="button" data-export-state>Export data</button>
+        <button class="button button-soft" type="button" data-logout>Log out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+
+    <main class="main">
+      <div id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-sidebar-trigger" type="button" data-open-sidebar aria-label="Open sidebar">
+            <span aria-hidden="true">=</span>
+          </button>
+          <a class="back-to-website" href="index.html">&larr; <span>Back to Website</span></a>
+          <div>
+            <p class="page-eyebrow">AI workforce overview</p>
+            <h1>Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="search-box" for="missionSearch">
+            <span aria-hidden="true">⌕</span>
+            <input id="missionSearch" type="search" placeholder="Search missions or agents" data-search>
+          </label>
+          <a class="icon-button notif-bell" href="notifications.html" data-nav-link data-notif-bell aria-label="Notifications">
+            <span aria-hidden="true">&#128276;</span>
+            <span class="notif-badge" data-notif-badge hidden>0</span>
+          </a>
+          <button class="icon-button" type="button" data-toggle-theme aria-label="Toggle theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <button class="button button-primary" type="button" data-create-mission>New mission</button>
+        </div>
+      </header>
+
+      <section class="hero-panel">
+        <div>
+          <span class="section-kicker">Live command layer</span>
+          <h2>Coordinate workspaces, agents, and missions from one operating view.</h2>
+          <p>AgentHQ AI turns the messy parts of AI operations into measurable systems: workload, handoffs, execution velocity, and mission status.</p>
+        </div>
+        <div class="hero-status">
+          <div class="status-ring" data-status-ring>
+            <span data-overall-progress>74%</span>
+          </div>
+          <p>Overall mission health</p>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Dashboard statistics">
+        <article class="stat-card">
+          <span>Workspaces</span>
+          <strong data-stat-workspaces>0</strong>
+          <small data-trend-workspaces>+0 this week</small>
+        </article>
+        <article class="stat-card">
+          <span>Active agents</span>
+          <strong data-stat-agents>0</strong>
+          <small data-trend-agents>+0 online</small>
+        </article>
+        <article class="stat-card">
+          <span>Open missions</span>
+          <strong data-stat-missions>0</strong>
+          <small data-trend-missions>0 in progress</small>
+        </article>
+        <article class="stat-card">
+          <span>Completion rate</span>
+          <strong data-stat-completion>0%</strong>
+          <small data-trend-completion>across all workspaces</small>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-kicker">Charts</span>
+              <h2>Mission velocity</h2>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Chart range">
+              <button class="active" type="button" data-chart-range="week">Week</button>
+              <button type="button" data-chart-range="month">Month</button>
+              <button type="button" data-chart-range="quarter">Quarter</button>
+            </div>
+          </div>
+          <div class="bar-chart" data-bar-chart aria-label="Mission velocity chart"></div>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-kicker">Utilization</span>
+              <h2>Agent workload</h2>
+            </div>
+            <a class="button button-soft" href="agent.html" data-nav-link>View all</a>
+          </div>
+          <div class="workload-list" data-workload-list></div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel mission-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-kicker">Missions</span>
+              <h2>Priority mission board</h2>
+            </div>
+            <div class="filter-row" aria-label="Mission filters">
+              <button class="active" type="button" data-filter="all">All</button>
+              <button type="button" data-filter="in_progress">Active</button>
+              <button type="button" data-filter="blocked">Blocked</button>
+              <button type="button" data-filter="complete">Done</button>
+            </div>
+          </div>
+          <div class="mission-list" data-mission-list></div>
+        </div>
+
+        <aside class="side-stack">
+          <section class="panel workspaces-panel">
+            <div class="panel-header compact">
+              <div>
+                <span class="section-kicker">Workspaces</span>
+                <h2>Your operating spaces</h2>
+              </div>
+              <a class="button button-soft" href="workspace.html" data-nav-link>View all</a>
+            </div>
+            <div class="dashboard-workspace-list" data-dashboard-workspace-list></div>
+          </section>
+
+          <section class="panel activity-panel">
+            <div class="panel-header compact">
+              <div>
+                <span class="section-kicker">Activity</span>
+                <h2>Collaboration feed</h2>
+              </div>
+              <a class="button button-soft" href="notifications.html" data-nav-link>View all</a>
+            </div>
+            <div class="activity-list" data-activity-list></div>
+          </section>
+
+          <section class="panel quick-panel">
+            <div class="panel-header compact">
+              <div>
+                <span class="section-kicker">Controls</span>
+                <h2>Quick actions</h2>
+              </div>
+            </div>
+            <div class="quick-actions">
+              <a href="workspace.html" data-nav-link>Create workspace</a>
+              <a href="agent.html" data-nav-link>Hire AI employee</a>
+              <button type="button" data-quick-action="complete">Complete oldest mission</button>
+              <button type="button" data-reset-demo>Clear all data</button>
+            </div>
+          </section>
+        </aside>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <div id="page-overlays">
+  <div class="modal" data-modal aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="missionModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">Mission builder</span>
+          <h2 id="missionModalTitle">Create mission</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal aria-label="Close modal">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+      <form class="mission-form" data-mission-form>
+        <label>
+          Mission title
+          <input type="text" name="title" placeholder="Launch partner research sprint" required>
+        </label>
+        <label>
+          Workspace
+          <select name="workspaceId" data-workspace-select required></select>
+        </label>
+        <label>
+          Priority
+          <select name="priority" required>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <label>
+          Assigned agent
+          <select name="agentId" data-agent-select required></select>
+        </label>
+        <label>
+          Deadline
+          <input type="date" name="dueDate" required>
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="4" placeholder="Define the outcome, scope, and handoff expectations." required></textarea>
+        </label>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-modal>Cancel</button>
+          <button class="button button-primary" type="submit">Create mission</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

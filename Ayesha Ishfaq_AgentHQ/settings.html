@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="AgentHQ AI settings for profile, organization, theme, notifications, and demo data tools.">
+  <title>Settings | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="AgentHQ AI landing page">
+          <span class="brand-mark">A</span>
+          <span>
+            <strong>AgentHQ AI</strong>
+            <small>Command Center</small>
+          </span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-sidebar aria-label="Close sidebar">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Application navigation">
+        <a href="dashboard.html" data-nav-link><span class="nav-icon">D</span>Dashboard</a>
+        <a href="workspace.html" data-nav-link><span class="nav-icon">W</span>Workspaces</a>
+        <a href="agent.html" data-nav-link><span class="nav-icon">A</span>Agents</a>
+        <a href="mission.html" data-nav-link><span class="nav-icon">M</span>Missions</a>
+        <a href="templates.html" data-nav-link><span class="nav-icon">T</span>Templates</a>
+        <a href="analytics.html" data-nav-link><span class="nav-icon">R</span>Analytics</a>
+        <a href="notifications.html" data-nav-link><span class="nav-icon">N</span>Notifications<span class="nav-badge" data-notif-badge hidden>0</span></a>
+        <a href="knowledge.html" data-nav-link><span class="nav-icon">K</span>Knowledge</a>
+        <a href="marketplace.html" data-nav-link><span class="nav-icon">P</span>Marketplace</a>
+        <a href="settings.html" data-nav-link><span class="nav-icon">S</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="session-chip">
+          <span class="session-avatar" data-session-chip-initials>A</span>
+          <span>
+            <strong data-session-chip-name>Operator</strong>
+            <small data-session-chip-email></small>
+          </span>
+        </div>
+        <div class="org-badge">
+          <span data-org-name>My Organization</span>
+          <small><span data-org-role>Owner</span> &middot; <span data-org-plan>Pro</span> Plan</small>
+        </div>
+        <span class="card-kicker">Account</span>
+        <strong data-session-name>Operator</strong>
+        <p data-session-email>Signed in locally</p>
+        <button class="button button-soft" type="button" data-logout>Log out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+
+    <main class="main">
+      <div id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-sidebar-trigger" type="button" data-open-sidebar aria-label="Open sidebar">
+            <span aria-hidden="true">=</span>
+          </button>
+          <a class="back-to-website" href="index.html">&larr; <span>Back to Website</span></a>
+          <div>
+            <p class="page-eyebrow">Preferences &amp; controls</p>
+            <h1>Settings</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="icon-button notif-bell" href="notifications.html" data-nav-link data-notif-bell aria-label="Notifications">
+            <span aria-hidden="true">&#128276;</span>
+            <span class="notif-badge" data-notif-badge hidden>0</span>
+          </a>
+          <button class="icon-button" type="button" data-toggle-theme aria-label="Toggle theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero-panel settings-hero">
+        <div>
+          <span class="section-kicker">Configuration</span>
+          <h2>Tune profile, organization, theme, notifications, and demo data.</h2>
+          <p>Everything here is simulated and persisted in LocalStorage for GitHub Pages demos.</p>
+        </div>
+      </section>
+
+      <section class="settings-grid">
+        <form class="panel settings-panel" data-profile-form>
+          <div class="panel-header compact">
+            <div>
+              <span class="section-kicker">Profile</span>
+              <h2>Your operator profile</h2>
+            </div>
+          </div>
+          <div class="settings-fields">
+            <label>Full name<input type="text" name="name" required></label>
+            <label>Email<input type="email" name="email" required></label>
+            <label>Title<input type="text" name="title"></label>
+            <label>Timezone<input type="text" name="timezone" placeholder="Asia/Karachi"></label>
+          </div>
+          <div class="settings-actions">
+            <button class="button button-primary" type="submit">Save profile</button>
+          </div>
+        </form>
+
+        <form class="panel settings-panel" data-org-form>
+          <div class="panel-header compact">
+            <div>
+              <span class="section-kicker">Organization</span>
+              <h2>Company details</h2>
+            </div>
+          </div>
+          <div class="settings-fields">
+            <label>Organization name<input type="text" name="name" required></label>
+            <label>Plan<select name="plan"><option>Starter</option><option>Pro</option><option>Scale</option></select></label>
+            <label>Industry<input type="text" name="industry"></label>
+            <label>Website<input type="url" name="website" placeholder="https://"></label>
+            <label>Company size<select name="size"><option>1-10</option><option>11-50</option><option>51-200</option><option>201-1000</option><option>1000+</option></select></label>
+          </div>
+          <div class="settings-actions">
+            <button class="button button-primary" type="submit">Save organization</button>
+          </div>
+        </form>
+
+        <form class="panel settings-panel" data-theme-form>
+          <div class="panel-header compact">
+            <div>
+              <span class="section-kicker">Theme</span>
+              <h2>Appearance</h2>
+            </div>
+          </div>
+          <div class="theme-choices">
+            <label class="theme-choice">
+              <input type="radio" name="theme" value="dark">
+              <span>
+                <strong>Dark</strong>
+                <small>Command center default</small>
+              </span>
+            </label>
+            <label class="theme-choice">
+              <input type="radio" name="theme" value="light">
+              <span>
+                <strong>Light</strong>
+                <small>Bright operating surface</small>
+              </span>
+            </label>
+          </div>
+          <div class="settings-actions">
+            <button class="button button-primary" type="submit">Save theme</button>
+          </div>
+        </form>
+
+        <form class="panel settings-panel" data-notify-form>
+          <div class="panel-header compact">
+            <div>
+              <span class="section-kicker">Notifications</span>
+              <h2>Alert preferences</h2>
+            </div>
+          </div>
+          <div class="notify-list">
+            <label><input type="checkbox" name="missionUpdates"> Mission updates</label>
+            <label><input type="checkbox" name="agentAlerts"> Agent alerts</label>
+            <label><input type="checkbox" name="weeklyDigest"> Weekly digest</label>
+            <label><input type="checkbox" name="marketing"> Product tips</label>
+          </div>
+          <div class="settings-actions">
+            <button class="button button-primary" type="submit">Save notifications</button>
+          </div>
+        </form>
+
+        <section class="panel settings-panel data-panel">
+          <div class="panel-header compact">
+            <div>
+              <span class="section-kicker">Data tools</span>
+              <h2>Export, import, reset</h2>
+            </div>
+          </div>
+          <p class="settings-copy">Move demo state between browsers or restore the professional seed dataset.</p>
+          <div class="data-actions">
+            <button class="button button-secondary" type="button" data-export-data>Export data</button>
+            <label class="button button-secondary import-label">
+              Import data
+              <input type="file" accept="application/json,.json" data-import-file hidden>
+            </label>
+            <button class="button button-soft danger-soft" type="button" data-reset-demo>Clear all data</button>
+          </div>
+          <textarea class="export-preview" data-export-preview readonly placeholder="Exported JSON will appear here when you export."></textarea>
+        </section>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <div id="page-overlays"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

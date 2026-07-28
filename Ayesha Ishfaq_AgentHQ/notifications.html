@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="AgentHQ AI notifications for missions, agents, and system updates.">
+  <title>Notifications | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/notifications.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="AgentHQ AI landing page">
+          <span class="brand-mark">A</span>
+          <span><strong>AgentHQ AI</strong><small>Command Center</small></span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-sidebar aria-label="Close sidebar"><span aria-hidden="true">x</span></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Application navigation">
+        <a href="dashboard.html" data-nav-link><span class="nav-icon">D</span>Dashboard</a>
+        <a href="workspace.html" data-nav-link><span class="nav-icon">W</span>Workspaces</a>
+        <a href="agent.html" data-nav-link><span class="nav-icon">A</span>Agents</a>
+        <a href="mission.html" data-nav-link><span class="nav-icon">M</span>Missions</a>
+        <a href="templates.html" data-nav-link><span class="nav-icon">T</span>Templates</a>
+        <a href="analytics.html" data-nav-link><span class="nav-icon">R</span>Analytics</a>
+        <a href="notifications.html" data-nav-link><span class="nav-icon">N</span>Notifications<span class="nav-badge" data-notif-badge hidden>0</span></a>
+        <a href="knowledge.html" data-nav-link><span class="nav-icon">K</span>Knowledge</a>
+        <a href="marketplace.html" data-nav-link><span class="nav-icon">P</span>Marketplace</a>
+        <a href="settings.html" data-nav-link><span class="nav-icon">S</span>Settings</a>
+      </nav>
+      <div class="sidebar-card">
+        <div class="session-chip">
+          <span class="session-avatar" data-session-chip-initials>A</span>
+          <span>
+            <strong data-session-chip-name>Operator</strong>
+            <small data-session-chip-email></small>
+          </span>
+        </div>
+        <div class="org-badge">
+          <span data-org-name>My Organization</span>
+          <small><span data-org-role>Owner</span> &middot; <span data-org-plan>Pro</span> Plan</small>
+        </div>
+        <span class="card-kicker">Inbox</span>
+        <strong>Live activity</strong>
+        <p>Mission, agent, and system events in one feed.</p>
+        <button class="button button-soft" type="button" data-logout>Log out</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+    <main class="main">
+      <div id="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button mobile-sidebar-trigger" type="button" data-open-sidebar aria-label="Open sidebar"><span aria-hidden="true">=</span></button>
+          <a class="back-to-website" href="index.html">&larr; <span>Back to Website</span></a>
+            <div>
+              <p class="page-eyebrow">Activity inbox</p>
+              <h1>Notifications</h1>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <a class="icon-button notif-bell" href="notifications.html" data-nav-link data-notif-bell aria-label="Notifications">
+            <span aria-hidden="true">&#128276;</span>
+            <span class="notif-badge" data-notif-badge hidden>0</span>
+          </a>
+          <button class="icon-button" type="button" data-toggle-theme aria-label="Toggle theme"><span aria-hidden="true">◐</span></button>
+            <button class="button button-secondary" type="button" data-mark-read>Mark all read</button>
+          </div>
+        </header>
+        <section class="hero-panel notification-hero">
+          <div>
+            <span class="section-kicker">Recent events</span>
+            <h2>Stay aligned on mission progress, agent activity, and system updates.</h2>
+          </div>
+          <div class="hero-mini-stats" data-notification-summary></div>
+        </section>
+        <section class="toolbar-row">
+          <div class="filter-row" aria-label="Notification filters">
+            <button class="active" type="button" data-filter="all">All</button>
+            <button type="button" data-filter="unread">Unread</button>
+            <button type="button" data-filter="mission_completed">Completed</button>
+            <button type="button" data-filter="agent_joined">Agent joined</button>
+            <button type="button" data-filter="mission_started">Started</button>
+            <button type="button" data-filter="mission_failed">Failed</button>
+            <button type="button" data-filter="system">System</button>
+          </div>
+          <p class="result-count" data-result-count>0 notifications</p>
+        </section>
+        <section class="notification-list" data-notification-list></section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <div id="page-overlays"></div>
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

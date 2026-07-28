@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Manage AgentHQ AI workspaces, members, logos, and operating statistics.">
+  <title>Workspaces | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="AgentHQ AI landing page">
+          <span class="brand-mark">A</span>
+          <span>
+            <strong>AgentHQ AI</strong>
+            <small>Command Center</small>
+          </span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-sidebar aria-label="Close sidebar">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Application navigation">
+        <a href="dashboard.html" data-nav-link><span class="nav-icon">D</span>Dashboard</a>
+        <a href="workspace.html" data-nav-link><span class="nav-icon">W</span>Workspaces</a>
+        <a href="agent.html" data-nav-link><span class="nav-icon">A</span>Agents</a>
+        <a href="mission.html" data-nav-link><span class="nav-icon">M</span>Missions</a>
+        <a href="templates.html" data-nav-link><span class="nav-icon">T</span>Templates</a>
+        <a href="analytics.html" data-nav-link><span class="nav-icon">R</span>Analytics</a>
+        <a href="notifications.html" data-nav-link><span class="nav-icon">N</span>Notifications<span class="nav-badge" data-notif-badge hidden>0</span></a>
+        <a href="knowledge.html" data-nav-link><span class="nav-icon">K</span>Knowledge</a>
+        <a href="marketplace.html" data-nav-link><span class="nav-icon">P</span>Marketplace</a>
+        <a href="settings.html" data-nav-link><span class="nav-icon">S</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="session-chip">
+          <span class="session-avatar" data-session-chip-initials>A</span>
+          <span>
+            <strong data-session-chip-name>Operator</strong>
+            <small data-session-chip-email></small>
+          </span>
+        </div>
+        <div class="org-badge">
+          <span data-org-name>My Organization</span>
+          <small><span data-org-role>Owner</span> &middot; <span data-org-plan>Pro</span> Plan</small>
+        </div>
+        <span class="card-kicker">Current plan</span>
+        <strong>Pro Workspace</strong>
+        <p>Unlimited workspaces with local demo persistence.</p>
+        <button class="button button-soft" type="button" data-logout>Log out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+
+    <main class="main">
+      <div id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-sidebar-trigger" type="button" data-open-sidebar aria-label="Open sidebar">
+            <span aria-hidden="true">=</span>
+          </button>
+          <a class="back-to-website" href="index.html">&larr; <span>Back to Website</span></a>
+          <div>
+            <p class="page-eyebrow">Operating structure</p>
+            <h1>Workspaces</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="search-box" for="workspaceSearch">
+            <span aria-hidden="true">⌕</span>
+            <input id="workspaceSearch" type="search" placeholder="Search workspaces" data-search>
+          </label>
+          <a class="icon-button notif-bell" href="notifications.html" data-nav-link data-notif-bell aria-label="Notifications">
+            <span aria-hidden="true">&#128276;</span>
+            <span class="notif-badge" data-notif-badge hidden>0</span>
+          </a>
+          <button class="icon-button" type="button" data-toggle-theme aria-label="Toggle theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <button class="button button-primary" type="button" data-create-workspace>New workspace</button>
+        </div>
+      </header>
+
+      <section class="hero-panel workspace-hero">
+        <div>
+          <span class="section-kicker">Workspace command</span>
+          <h2>Organize every AI initiative into a focused operating space.</h2>
+          <p>Create unlimited workspaces for departments, clients, or strategic programs. Each space owns its agents, missions, members, and performance signal.</p>
+        </div>
+        <div class="hero-mini-stats" data-workspace-summary></div>
+      </section>
+
+      <section class="toolbar-row">
+        <div class="filter-row" aria-label="Workspace filters">
+          <button class="active" type="button" data-filter="all">All</button>
+          <button type="button" data-filter="active">Active</button>
+          <button type="button" data-filter="paused">Paused</button>
+          <button type="button" data-filter="archived">Archived</button>
+        </div>
+        <p class="result-count" data-result-count>0 workspaces</p>
+      </section>
+
+      <section class="workspace-grid" data-workspace-grid></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <div id="page-overlays">
+  <div class="modal" data-modal aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="workspaceModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">Workspace builder</span>
+          <h2 id="workspaceModalTitle">Create workspace</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal aria-label="Close modal">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+      <form class="mission-form" data-workspace-form>
+        <input type="hidden" name="id" value="">
+        <label>
+          Workspace name
+          <input type="text" name="name" placeholder="Growth" required>
+        </label>
+        <label>
+          Logo mark
+          <input type="text" name="logo" maxlength="2" placeholder="G">
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="3" placeholder="What this workspace owns and measures." required></textarea>
+        </label>
+        <label>
+          Members
+          <input type="text" name="members" placeholder="Ayesha Founder, Jordan Lee">
+        </label>
+        <label>
+          Status
+          <select name="status" required>
+            <option value="active">Active</option>
+            <option value="paused">Paused</option>
+            <option value="archived">Archived</option>
+          </select>
+        </label>
+        <label>
+          Accent color
+          <select name="color" required>
+            <option value="cyan">Cyan</option>
+            <option value="purple">Purple</option>
+            <option value="green">Green</option>
+            <option value="blue">Blue</option>
+            <option value="yellow">Yellow</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-modal>Cancel</button>
+          <button class="button button-primary" type="submit">Save workspace</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/workspace.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

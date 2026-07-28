@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Industry templates for AgentHQ AI — deploy demo workspaces and AI employees instantly.">
+  <title>Templates | AgentHQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/templates.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-brand">
+        <a class="brand" href="index.html" aria-label="AgentHQ AI landing page">
+          <span class="brand-mark">A</span>
+          <span><strong>AgentHQ AI</strong><small>Command Center</small></span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" data-close-sidebar aria-label="Close sidebar"><span aria-hidden="true">x</span></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Application navigation">
+        <a href="dashboard.html" data-nav-link><span class="nav-icon">D</span>Dashboard</a>
+        <a href="workspace.html" data-nav-link><span class="nav-icon">W</span>Workspaces</a>
+        <a href="agent.html" data-nav-link><span class="nav-icon">A</span>Agents</a>
+        <a href="mission.html" data-nav-link><span class="nav-icon">M</span>Missions</a>
+        <a href="templates.html" data-nav-link><span class="nav-icon">T</span>Templates</a>
+        <a href="analytics.html" data-nav-link><span class="nav-icon">R</span>Analytics</a>
+        <a href="notifications.html" data-nav-link><span class="nav-icon">N</span>Notifications<span class="nav-badge" data-notif-badge hidden>0</span></a>
+        <a href="knowledge.html" data-nav-link><span class="nav-icon">K</span>Knowledge</a>
+        <a href="marketplace.html" data-nav-link><span class="nav-icon">P</span>Marketplace</a>
+        <a href="settings.html" data-nav-link><span class="nav-icon">S</span>Settings</a>
+      </nav>
+      <div class="sidebar-card">
+        <div class="session-chip">
+          <span class="session-avatar" data-session-chip-initials>A</span>
+          <span>
+            <strong data-session-chip-name>Operator</strong>
+            <small data-session-chip-email></small>
+          </span>
+        </div>
+        <div class="org-badge">
+          <span data-org-name>My Organization</span>
+          <small><span data-org-role>Owner</span> &middot; <span data-org-plan>Pro</span> Plan</small>
+        </div>
+        <span class="card-kicker">Quick start</span>
+        <strong>Industry templates</strong>
+        <p>Deploy a workspace and AI team in one click.</p>
+        <button class="button button-soft" type="button" data-logout>Log out</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+    <main class="main">
+      <div id="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button mobile-sidebar-trigger" type="button" data-open-sidebar aria-label="Open sidebar"><span aria-hidden="true">=</span></button>
+          <a class="back-to-website" href="index.html">&larr; <span>Back to Website</span></a>
+            <div>
+              <p class="page-eyebrow">Industry playbooks</p>
+              <h1>Templates</h1>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <a class="icon-button notif-bell" href="notifications.html" data-nav-link data-notif-bell aria-label="Notifications">
+            <span aria-hidden="true">&#128276;</span>
+            <span class="notif-badge" data-notif-badge hidden>0</span>
+          </a>
+          <button class="icon-button" type="button" data-toggle-theme aria-label="Toggle theme"><span aria-hidden="true">◐</span></button>
+            <a class="button button-secondary" href="workspace.html">View workspaces</a>
+          </div>
+        </header>
+        <section class="hero-panel template-hero">
+          <div>
+            <span class="section-kicker">Launch faster</span>
+            <h2>Start with a premium industry template and a ready-made AI team.</h2>
+            <p>Each template creates a demo workspace, specialized AI employees, and an opening mission — all saved locally in your browser.</p>
+          </div>
+        </section>
+        <section class="template-grid" data-template-grid></section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <div id="page-overlays"></div>
+  <script src="js/utils.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/template-data.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

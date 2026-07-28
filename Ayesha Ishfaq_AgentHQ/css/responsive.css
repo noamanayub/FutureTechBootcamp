@@ -1,0 +1,193 @@
+@media (max-width: 1080px) {
+  .hero-grid,
+  .workflow-section,
+  .security-panel,
+  .waitlist-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    gap: 42px;
+  }
+
+  .hero-product {
+    max-width: 760px;
+  }
+
+  .workflow-board {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 900px) {
+  .desktop-nav,
+  .header-actions .button,
+  .header-actions-guest,
+  .header-actions-auth {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: inline-block;
+  }
+
+  .site-header {
+    width: min(100% - 24px, var(--max-width));
+  }
+
+  .section-pad {
+    width: min(100% - 24px, var(--max-width));
+    padding: 72px 0;
+  }
+
+  .hero {
+    padding-top: 42px;
+  }
+
+  .feature-grid,
+  .pricing-grid,
+  .demo-calculator {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100% - 24px, var(--max-width));
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .brand-text {
+    font-size: 0.92rem;
+  }
+
+  .theme-toggle {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.9rem, 14vw, 4.2rem);
+  }
+
+  .hero-lede,
+  .section-heading p,
+  .workflow-copy p,
+  .security-panel p,
+  .waitlist-panel p {
+    font-size: 0.98rem;
+  }
+
+  .hero-proof,
+  .agent-row,
+  .signal-grid,
+  .calculator-results {
+    grid-template-columns: 1fr;
+  }
+
+  .product-window {
+    animation: none;
+  }
+
+  .command-layout {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .command-sidebar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-item {
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 0.74rem;
+  }
+
+  .sidebar-item span {
+    display: none;
+  }
+
+  .window-bar {
+    gap: 12px;
+  }
+
+  .window-bar > span {
+    display: none;
+  }
+
+  .workflow-card {
+    padding: 24px;
+  }
+
+  .workflow-card h3 {
+    font-size: 1.55rem;
+  }
+
+  .security-panel,
+  .waitlist-panel,
+  .demo-calculator {
+    padding: 22px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .input-row .button {
+    width: 100%;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-pad {
+    padding: 58px 0;
+  }
+
+  .hero-actions {
+    display: grid;
+  }
+
+  .button-large {
+    width: 100%;
+  }
+
+  .logo-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 0.78rem;
+  }
+
+  .panel-top {
+    flex-direction: column;
+  }
+
+  .mission-panel,
+  .command-main,
+  .command-sidebar {
+    padding: 14px;
+  }
+
+  .workflow-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tab-button {
+    padding: 0 8px;
+    font-size: 0.78rem;
+  }
+
+  .pricing-card h3 {
+    font-size: 2rem;
+  }
+}
